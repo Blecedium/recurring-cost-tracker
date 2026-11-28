@@ -97,6 +97,29 @@ def monatsueberblick_anzeigen(vertraege):
 
     return gesamttotal
 
+def budget_anpassen():
+    """
+    Fragt das gewünschte Maximalbudget beim Benutzer im Terminal ab.
+    Drückt der Benutzer nur [Enter] wird "Aktuelles Maximalbudget" genutzt.
+    """
+    print(f"Aktuelles Maximalbudget: CHF {config.MAX_BUDGET:.2f}")
+
+    while True:
+        eingabe = input("Neues Maximalbudget in CHF eingeben (oder [Enter] zum Beibehalten): ").strip()
+
+        if eingabe == "":
+            return config.MAX_BUDGET
+
+        try:
+            neues_budget = float(eingabe)
+            if neues_budget <= 0:
+                print("Fehler: Das Budget muss grösser als 0 CHF sein.")
+            else:
+                config.MAX_BUDGET = neues_budget
+                print(f"Maximalbudget wurde auf CHF {config.MAX_BUDGET:.2f} gesetzt.")
+                return config.MAX_BUDGET
+        except ValueError:
+            print("Ungültige Eingabe! Bitte eine Zahl eingeben (z. B. 250.00).")
 
 def budget_pruefen(vertraege, max_budget):
     """
@@ -124,6 +147,8 @@ def monatsauswertung_anzeigen(vertraege):
     Monats- und Budgetauswertung
     """
     terminal.clear_screen()
+    budget_anpassen()
+    print()
     monatsueberblick_anzeigen(vertraege)
     budget_pruefen(vertraege, config.MAX_BUDGET)
     terminal.pause_enter()

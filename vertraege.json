@@ -2,11 +2,31 @@
     {
         "id": 1,
         "name": "Discord",
-        "kategorie": "Essen",
-        "betrag": 20.0,
+        "kategorie": "Social",
+        "betrag": 11.9,
         "rhythmus": "monatlich",
         "ablaufdatum": "",
         "frist_tage": 0,
         "notiz": "124567"
+    },
+    {
+        "id": 2,
+        "name": "Netflix",
+        "kategorie": "Streaming",
+        "betrag": 12.9,
+        "rhythmus": "monatlich",
+        "ablaufdatum": "",
+        "frist_tage": 0,
+        "notiz": "12345"
+    },
+    {
+        "id": 3,
+        "name": "Disney+",
+        "kategorie": "Streaming",
+        "betrag": 12.9,
+        "rhythmus": "monatlich",
+        "ablaufdatum": "",
+        "frist_tage": 0,
+        "notiz": "12345"
     }
 ]
