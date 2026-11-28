@@ -139,7 +139,7 @@ def untermenu_anzeigen(vertraege):
     # Eingabe aufforderung und prüfung der Eingabe
     while True:
         terminal.show_submenu()
-        choice_input = input("Bitte wähle eine Ansicht (0-4): ").strip()
+        choice_input = input("Bitte wähle eine Ansicht (0-5): ").strip()
         try:
             sub_choice = int(choice_input)
         except ValueError:
@@ -155,6 +155,8 @@ def untermenu_anzeigen(vertraege):
             kurze_fristen_anzeigen(vertraege)
         elif sub_choice == 4:
             kosten_sortieren(vertraege)
+        elif sub_choice == 5:
+            vertrag_suchen(vertraege)
         elif sub_choice == 0:
             break
         else:
@@ -164,3 +166,33 @@ def untermenu_anzeigen(vertraege):
 """
 US-11: Nach dem Namen eines Abos suchen
 """
+def vertrag_suchen(vertraege):
+    terminal.clear_screen()
+    print("\n--- VERTRAG NACH NAMEN SUCHEN ---")
+
+    if not vertraege:
+        print("Keine Verträge vorhanden.")
+        input("\nDrücke [ENTER], um zum Hauptmenü zurückzukehren...")
+        return
+    suchbegriff = input("Suchbegriff eingeben (z.B. Spotify): ").strip().lower()
+    
+    while not suchbegriff:
+        print("Der Suchbegriff darf nicht leer sein!")
+        suchbegriff = input("Suchbegriff eingeben (z.B. Spotify): ").strip().lower()
+
+    gefundene = []
+    for vertrag in vertraege:
+        if suchbegriff in vertrag["name"].lower():
+            gefundene.append(vertrag)
+
+    print()
+    if not gefundene:
+        print("Kein Vertrag mit dem Suchbegriff gefunden.")
+    else:
+        print(f"--- Suchergebnisse für '{suchbegriff}' ---")
+        print(f"{'ID':<4} | {'Name':<15} | {'Kategorie':<12} | {'Betrag':<10} | {'Frist':<8} | {'Notiz'}")
+        print("=" * 70)
+        for v in gefundene:
+            print(f"{v['id']:<4} | {v['name']:<15} | {v['kategorie']:<12} | {v['betrag']:<7.2f} CHF | {v['frist_tage']:<4} Tage | {v['notiz']}")
+
+    input("\nDrücke [ENTER], um zum Hauptmenü zurückzukehren...")

@@ -1,1 +1,12 @@
-[]
+[
+    {
+        "id": 1,
+        "name": "Discord",
+        "kategorie": "Essen",
+        "betrag": 20.0,
+        "rhythmus": "monatlich",
+        "ablaufdatum": "",
+        "frist_tage": 0,
+        "notiz": "124567"
+    }
+]
