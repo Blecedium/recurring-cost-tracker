@@ -3,6 +3,7 @@ Vertragsverwaltung und bearbeitung
 """
 
 
+from datetime import date
 import terminal
 import storage
 
@@ -45,8 +46,26 @@ def vertrag_erfassen(vertraege):
     if rhythmus not in ["monatlich", "jährlich", "jaehrlich"]:
         rhythmus = "monatlich"
 
-    # Ablaufdatum erfassen (optional)
-    ablaufdatum = input("Ablaufdatum (YYYY-MM-DD, z.B. 2026-12-13) [optional]: ").strip()
+    # Ablaufdatum erfassen (optional) mit Überprüfung
+    while True:
+        ablaufdatum = input("Ablaufdatum (YYYY-MM-DD, z.B. 2026-12-13) [optional]: ").strip()
+        if not ablaufdatum:
+            break
+
+        try:
+            teile = ablaufdatum.split("-")
+            if len(teile) != 3:
+                print(terminal.MSG_DATUM_UNGUELTIG)
+                continue
+
+            jahr = int(teile[0])
+            monat = int(teile[1])
+            tag = int(teile[2])
+
+            date(jahr, monat, tag)
+            break
+        except ValueError:
+            print(terminal.MSG_DATUM_UNGUELTIG)
 
     # Kündigungsfrist in Tagen angeben
     while True:
@@ -171,9 +190,27 @@ def vertrag_bearbeiten(vertraege):
         ziel['rhythmus'] = eingabe
 
     # Ablaufdatum
-    eingabe = input(f"Ablaufdatum [{ziel['ablaufdatum']}]: ").strip()
-    if eingabe:
-        ziel["ablaufdatum"] = eingabe
+    while True:
+        eingabe = input(f"Ablaufdatum [{ziel['ablaufdatum']}]: ").strip()
+        if not eingabe:
+            break
+
+        try:
+            teile = eingabe.split("-")
+            if len(teile) != 3:
+                print(terminal.MSG_DATUM_UNGUELTIG)
+                continue
+
+            jahr = int(teile[0])
+            monat = int(teile[1])
+            tag = int(teile[2])
+
+            date(jahr, monat, tag)
+            ziel["ablaufdatum"] = eingabe
+            break
+
+        except ValueError:
+            print(terminal.MSG_DATUM_UNGUELTIG)
 
     # Kündigungsfrist
     while True:

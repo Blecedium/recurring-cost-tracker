@@ -97,6 +97,7 @@ def monatsueberblick_anzeigen(vertraege):
 
     return gesamttotal
 
+
 def budget_anpassen():
     """
     Fragt das gewünschte Maximalbudget beim Benutzer im Terminal ab.
@@ -120,6 +121,7 @@ def budget_anpassen():
                 return config.MAX_BUDGET
         except ValueError:
             print("Ungültige Eingabe! Bitte eine Zahl eingeben (z. B. 250.00).")
+
 
 def budget_pruefen(vertraege, max_budget):
     """

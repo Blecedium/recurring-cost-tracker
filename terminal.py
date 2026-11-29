@@ -15,6 +15,7 @@ MSG_ZURUECK_MENU = "\nDrücke [Enter], um zurückzukehren..."
 MSG_POSITIVE_ZAHL = "\nBitte eine gültige Zahl grösser als 0 eingeben."
 MSG_MENU_ZAHLEN_UNGUELTIG = "\nUngültige Eingabe. Bitte eine Zahl (0-5) eingeben."
 MSG_SUBMENU_ZAHLEN_UNGUELTIG = "\nUngültige Eingabe. Bitte eine Zahl (0-5) eingeben."
+MSG_DATUM_UNGUELTIG = "\nUngültiges Formatt! Bitte YYYY-MM-DD eingeben (z.B. 2026-12-13)."
 
 
 def clear_screen():
