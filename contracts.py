@@ -41,9 +41,11 @@ def vertrag_erfassen(vertraege):
         except ValueError:
             print(terminal.MSG_POSITIVE_ZAHL)
 
-    # Zahlungsrythmus erfassen
-    rhythmus = input("Zahlungsrhythmus (monatlich / jährlich) [Standard: monatlich]: ").strip().lower()
-    if rhythmus not in ["monatlich", "jährlich", "jaehrlich"]:
+    # Zahlungsrythmus erfassen 
+    rhythmus_eingabe = input("Zahlungsrhythmus ([m]onatlich / [j]ährlich) [Standard: m]: ").strip().lower()
+    if rhythmus_eingabe in ["j", "jährlich", "jaehrlich"]:
+        rhythmus = "jährlich"
+    else:
         rhythmus = "monatlich"
 
     # Ablaufdatum erfassen (optional) mit Überprüfung
@@ -185,9 +187,11 @@ def vertrag_bearbeiten(vertraege):
             print(terminal.MSG_POSITIVE_ZAHL)
 
     # Zahlungsrythmus (monatlich / jährlich)
-    eingabe = input(f"Zahlungsrythmus [{ziel['rhythmus']}]: ").strip().lower()
-    if eingabe in ["monatlich", "jährlich", "jaehrlich"]:
-        ziel['rhythmus'] = eingabe
+    eingabe = input(f"Zahlungsrythmus (j/m) [{ziel['rhythmus']}]: ").strip().lower()
+    if eingabe in ["j", "jährlich", "jaehrlich"]:
+        ziel["rhythmus"] = "jährlich"
+    elif eingabe in ["m", "monatlich"]:
+        ziel['rhythmus'] = "monatlich"
 
     # Ablaufdatum
     while True:
