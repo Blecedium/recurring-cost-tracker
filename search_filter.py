@@ -95,7 +95,9 @@ def kosten_sortieren(vertraege):
         terminal.wait_2s()
         return
 
-    # Alias vs Copy: Mit slicing [:] eine echte Kopie anlegen,damit die Originale-Reihenfolge der Vertäge in vertraege nicht verändert wird.
+    
+    """Alias vs Copy: Mit slicing [:] eine echte Kopie anlegen,
+    damit die Originale-Reihenfolge der Vertäge in vertraege nicht verändert wird."""
     sortierte_vertraege = vertraege[:]
 
     # (Nested Loops): Verschachtelte for-Schleifen zur Sortierung
@@ -104,8 +106,12 @@ def kosten_sortieren(vertraege):
         for j in range(i + 1, anzahl):
 
             # Monatskosten über calculations funktion berechnen
-            preis_j = calculations.monatsbetrag_berechnen(sortierte_vertraege[j]["betrag"], sortierte_vertraege[j]["rhythmus"])
-            preis_i = calculations.monatsbetrag_berechnen(sortierte_vertraege[i]["betrag"], sortierte_vertraege[i]["rhythmus"])
+            preis_j = calculations.monatsbetrag_berechnen(
+                sortierte_vertraege[j]["betrag"], sortierte_vertraege[j]["rhythmus"]
+                )
+            preis_i = calculations.monatsbetrag_berechnen(
+                sortierte_vertraege[i]["betrag"], sortierte_vertraege[i]["rhythmus"]
+                )
 
             # Wenn hinterer Vertrag teurer, tauschen
             if preis_j > preis_i:
@@ -187,7 +193,7 @@ def vertrag_suchen(vertraege):
 
     print()
     if not gefundene:
-        print("Kein Vertrag mit dem Suchbegriff gefunden.")
+        print(f'Kein Vertrag mit dem Suchbegriff "{suchbegriff}" gefunden.')
     else:
         print(f"--- Suchergebnisse für '{suchbegriff}' ---")
         print(f"{'ID':<4} | {'Name':<15} | {'Kategorie':<12} | {'Betrag':<10} | {'Frist':<8} | {'Notiz'}")
