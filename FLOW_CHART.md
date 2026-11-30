@@ -22,13 +22,12 @@ Dieses Dokument beschreibt den Kontrollfluss (Control Flow) und die Entscheidung
  │      ▼
  │   [4. INPUT: MENÜ ANZEIGEN & AUSWAHL ABFRAGEN]
  │      │  • Zeige Optionen:
- │      │      1: Vertrag erfassen (US-01)
- │      │      2: Gesamtübersicht (US-04)
- │      │      3: Vertrag bearbeiten (US-05)
- │      │      4: Vertrag löschen (US-02)
- │      │      5: Nach Kategorie filtern (US-07)
- │      │      6: Monatskosten & Budget (US-08, US-09)
- │      │      7: PDF-Bericht exportieren (US-11)
+ │      │      1: Neuen Vertrag erfassen (US-01, US-12)
+ │      │      2: Verträge anzeigen (Übersicht und Filtern) (Übersicht und Filtern)
+ │      │      3: Vertrag bearbeiten (US-03, US-12)
+ │      │      4: Vertrag löschen (US-09)
+ │      │      5: Monatskosten und Budget prüfen (US-05, US-06)
+ │      │      6: PDF-Bericht exportieren (US-11)
  │      │      0: Beenden
  │      │  • Abfrage: choice = input("Ihre Wahl: ")
  │      │

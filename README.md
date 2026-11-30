@@ -161,9 +161,17 @@ Die Anwendung erfüllt alle drei zentralen Anforderungen des Moduls:
 ### Repository-Struktur
 
 recurring-cost-tracker/
-|--- main.py                # Hauptprogramm, Konsolenmenü, Benutzerinteraktion & Steuerungslogik
-|--- vertraege.json         # Datenspeicher für alle erfassten Verträge (Input/Output)
-|--- README.md              # Projektdokumentation & User Stories
+├── main.py                     # Hauptprogramm, Hauptmenü & Ablaufsteuerung
+├── config.py                   # Zentrale Konfiguration (Dateipfad & Maximalbudget)
+├── storage.py                  # Datenhaltung: Laden & Speichern von JSON-Daten
+├── contracts.py                # Vertragsverwaltung: Erfassen, Übersicht, Bearbeiten & Löschen
+├── search_filter.py            # Untermenü sowie Filter-, Sortier- & Suchfunktionen
+├── calculations.py             # Berechnungen: Monatsbeträge, Auswertungen, Budget & Ablaufwarnung
+├── terminal.py                 # Konsolen-UI: Menüs, Tabellenformatierung, Texte & Hilfsfunktionen
+├── vertraege.json              # Aktiver Datenspeicher für alle erfassten Verträge (Input/Output)
+├── vertraege_beispiele.json    # Beispieldatensatz zum Testen der Funktionen
+├── FLOW_CHART.md               # Programmablaufplan (Control Flow & Decision Logic)
+└── README.md                   # Projektdokumentation & User Stories
 
 
 ## Team & Aufteilung
