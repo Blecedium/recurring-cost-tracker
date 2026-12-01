@@ -37,8 +37,7 @@ def main():
         elif choice == 5:
             calculations.monatsauswertung_anzeigen(vertraege)
         elif choice == 0:
-            print("Programm wird beendet. Tschüss!")
-            storage.daten_speichern(vertraege)
+            terminal.programm_ende(vertraege)
             break
         else:
             print(terminal.MSG_MENU_ZAHLEN_UNGUELTIG)

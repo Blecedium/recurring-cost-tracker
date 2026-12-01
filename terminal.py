@@ -4,6 +4,7 @@
 import os
 import subprocess
 import time
+import storage
 
 
 # Wiederkehrende Text-Variablen
@@ -111,3 +112,8 @@ def zeige_tabelle(vertraege):
             f" {rhythmus:<10} | {ablauf:<10} | {vertrag['frist_tage']:<4} Tage |"
             f" {vertrag['notiz']}")
     print("=" * 102)
+
+
+def programm_ende(vertraege):
+    print("Programm wird beendet. Tschüss!")
+    storage.daten_speichern(vertraege)
