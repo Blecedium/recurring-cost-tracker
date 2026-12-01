@@ -133,6 +133,7 @@ def kuendigungsfrist_erfassen():
 
 
 def notitz_erfassen():
+    """Erfasst eine neue Notitz für einen Vertrag"""
     notiz = input("Kurze Notitz (z.B. Kundennummer) [optional]: ").strip()
     return notiz
 
@@ -203,6 +204,8 @@ def vertrag_suchen_id(vertraege):
 
 
 def vertragsdaten_aktualisieren(ziel):
+    """Fragt, ob die aktuellen Angaben im bestehden Vertrag angepasst werden sollten
+    und druch was diese ersetzt werden sollten."""
     eingabe = input(f"Name [{ziel['name']}]: ").strip()
     if eingabe:
         ziel["name"] = eingabe
