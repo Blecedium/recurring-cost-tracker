@@ -1,6 +1,4 @@
-"""
-Finanzmathematische Logik und Datumsberechnungen
-"""
+"""Finanzmathematische Logik und Datumsberechnungen"""
 
 
 from datetime import date
@@ -9,10 +7,8 @@ import terminal
 
 
 def tage_bis_datum(ablaufdatum_str):
-    """
-    Berechnet die verbleibenden Tage bis zum Ablaufdatum.
-    Liest das Format 'YYYY-MM-DD' ein.
-    """
+    """Berechnet die verbleibenden Tage bis zum Ablaufdatum.
+    Liest das Format 'YYYY-MM-DD' ein."""
     try:
         teile = ablaufdatum_str.split("-")
         jahr = int(teile[0])
@@ -27,10 +23,8 @@ def tage_bis_datum(ablaufdatum_str):
 
 
 def ablauf_erinnerung_pruefen(vertraege):
-    """
-    Liegt das Ablaufdatum eines Abos in 7 oder weniger Tagen in der Zukunft,
-    wird direkt beim Start der Anwendung vor dem Hauptmenü eine Warnmeldung ausgegeben.
-    """
+    """Liegt das Ablaufdatum eines Abos in 7 oder weniger Tagen in der Zukunft,
+    wird direkt beim Start der Anwendung vor dem Hauptmenü eine Warnmeldung ausgegeben."""
     warnungen_vorhanden = False
     for vertrag in vertraege:
         if "ablaufdatum" not in vertrag or not vertrag["ablaufdatum"]:
@@ -48,9 +42,7 @@ def ablauf_erinnerung_pruefen(vertraege):
 
 
 def monatsbetrag_berechnen(betrag, rhythmus):
-    """
-    US-05: Rechnet nicht-monatliche Verträge auf Monatsbetrag um.
-    """
+    """US-05: Rechnet nicht-monatliche Verträge auf Monatsbetrag um."""
     rhythmus_bereinigt = rhythmus.strip().lower()
     if rhythmus_bereinigt == "jährlich" or rhythmus_bereinigt == "jaerlich":
         return betrag / 12.0
@@ -99,10 +91,8 @@ def monatsueberblick_anzeigen(vertraege):
 
 
 def budget_anpassen():
-    """
-    Fragt das gewünschte Maximalbudget beim Benutzer im Terminal ab.
-    Drückt der Benutzer nur [Enter] wird "Aktuelles Maximalbudget" genutzt.
-    """
+    """Fragt das gewünschte Maximalbudget beim Benutzer im Terminal ab.
+    Drückt der Benutzer nur [Enter] wird "Aktuelles Maximalbudget" genutzt."""
     print(f"Aktuelles Maximalbudget: CHF {config.MAX_BUDGET:.2f}")
 
     while True:
@@ -124,9 +114,7 @@ def budget_anpassen():
 
 
 def budget_pruefen(vertraege, max_budget):
-    """
-    US-06: Warnung bei >= 90 % Auslastung des Monatsbudgets.
-    """
+    """US-06: Warnung bei >= 90 % Auslastung des Monatsbudgets."""
     if max_budget <= 0:
         return
 
@@ -144,10 +132,8 @@ def budget_pruefen(vertraege, max_budget):
 
 
 def monatsauswertung_anzeigen(vertraege):
-    """
-    Kombinierte Funktion
-    Monats- und Budgetauswertung
-    """
+    """Kombinierte Funktion
+    Monats- und Budgetauswertung"""
     terminal.clear_screen()
     budget_anpassen()
     print()

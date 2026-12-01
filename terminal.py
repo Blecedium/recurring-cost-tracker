@@ -1,6 +1,4 @@
-"""
-Hilfsfunktionen für die Benutzeroberfläche und Textausgaben
-"""
+"""Hilfsfunktionen für die Benutzeroberfläche und Textausgaben"""
 
 
 import os
@@ -19,18 +17,14 @@ MSG_DATUM_UNGUELTIG = "\nUngültiges Formatt! Bitte YYYY-MM-DD eingeben (z.B. 20
 
 
 def clear_screen():
-    """
-    Funktion um das Terminal zu leeren
-    """
+    """Funktion um das Terminal zu leeren"""
     command = "cls" if os.name == "nt" else "clear"
     subprocess.run(command, shell=True)
     print("\n")
 
 
 def show_menu():
-    """
-    Gibt das Menu in der Konsole aus
-    """
+    """Gibt das Menu in der Konsole aus"""
     clear_screen()
     print("=" * 35)
     print("   RECURRING COST TRACKER")
@@ -45,9 +39,7 @@ def show_menu():
 
 
 def show_submenu():
-    """
-    Gibt das Untermenü für die Anzeigen Funktionen aus
-    """
+    """Gibt das Untermenü für die Anzeigen Funktionen aus"""
     clear_screen()
     print("=" * 35)
     print("  VERTRÄGE ANZEIGEN UND AUSWERTEN")
@@ -62,37 +54,27 @@ def show_submenu():
 
 
 def wait_2s():
-    """
-    Lässt das Terminal 2 Sek. warten
-    """
+    """Lässt das Terminal 2 Sek. warten"""
     time.sleep(2)
 
 
 def wait_4s():
-    """
-    Lässt das Terminal 4 Sek. warten
-    """
+    """Lässt das Terminal 4 Sek. warten"""
     time.sleep(4)
 
 
 def pause_enter():
-    """
-    Pausiert bis Enter grdrückt wird
-    """
+    """Pausiert bis Enter grdrückt wird"""
     input(MSG_ZURUECK_MENU)
 
 
 def zeige_titel(titel):
-    """
-    Gibt die Überschrift des Abschnittes aus
-    """
+    """Gibt die Überschrift des Abschnittes aus"""
     print(f"\n--- {titel.upper()} ---")
 
 
 def zeige_willkommen():
-    """
-    Willkommens Nachricht
-    """
+    """Willkommens Nachricht"""
     print("=" * 55)
     print("WILLKOMMEN BEIM RECURRING COST TRACKER")
     print("Verwalte deine laufenden Fixkosten, behalte dein Budget")
@@ -100,9 +82,7 @@ def zeige_willkommen():
 
 
 def zeige_tabelle(vertraege):
-    """
-    Gibt eine formatierte Tabelle der Verträge aus inkl. Details
-    """
+    """Gibt eine formatierte Tabelle der Verträge aus inkl. Details"""
     print(
         f"{'ID':<4} | {'Name':<15} | {'Kategorie':<12} | {'Betrag':<11} |"
         f" {'Rhythmus':<10} | {'Ablauf':<10} | {'Frist':<9} | {'Notiz'}"

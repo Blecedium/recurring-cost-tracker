@@ -1,6 +1,4 @@
-"""
-Recurring Cost Tracker - Hauptprogramm
-"""
+"""Recurring Cost Tracker - Hauptprogramm"""
 
 
 import calculations
@@ -11,9 +9,7 @@ import terminal
 
 
 def main():
-    """
-    Zur Steuerung der Konsole und für den Kontrollfluss.
-    """
+    """Zur Steuerung der Konsole und für den Kontrollfluss."""
     terminal.clear_screen()
     terminal.zeige_willkommen()
 

@@ -1,6 +1,4 @@
-"""
-Auswertungs-, Filter- und Sortierfunktionen
-"""
+"""Auswertungs-, Filter- und Sortierfunktionen"""
 
 
 import terminal
@@ -9,9 +7,7 @@ import calculations
 
 
 def kategorie_filtern(vertraege):
-    """
-    US-07: Nach Kategorie filtern
-    """
+    """US-07: Nach Kategorie filtern"""
     terminal.clear_screen()
     terminal.zeige_titel("Nach Kategorie filtern")
     if not vertraege:
@@ -68,9 +64,7 @@ def kategorie_auswaehlen(vertraege):
 
 
 def kurze_fristen_anzeigen(vertraege):
-    """
-    US-08 Kündigungsfrist überprüfen
-    """
+    """US-08 Kündigungsfrist überprüfen"""
     terminal.clear_screen()
     terminal.zeige_titel("Verträge mit kurzer Kündigungsfrist (<= 30 Tage)")
 
@@ -94,6 +88,7 @@ def kurze_fristen_anzeigen(vertraege):
     
 
 def kosten_sortieren(vertraege):
+    """"Sortiert die vorhandenen Verträge nach den Monatskosten (teuerste zu oberst)"""
     terminal.clear_screen()
     terminal.zeige_titel("VERTRÄGE NACH KOSTEN SORTIERT (TEUERSTE ZUERST)")
 
@@ -143,9 +138,7 @@ def vertraege_sortieren_kosten(vertraege):
 
 
 def untermenu_anzeigen(vertraege):
-    """
-    Steuert das Untermenu für die verschiedenen Ansichten
-    """
+    """Steuert das Untermenu für die verschiedenen Ansichten"""
 
     # Falls keine Verträge vorhanden sind, direkt abweisen
     if not vertraege:

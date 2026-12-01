@@ -1,6 +1,4 @@
-"""
-Vertragsverwaltung und bearbeitung
-"""
+"""Vertragsverwaltung und bearbeitung"""
 
 
 from datetime import date
@@ -9,9 +7,7 @@ import storage
 
 
 def vertrag_erfassen(vertraege):
-    """
-    US-01: Erfasst einen Vertrag und fügt diesen der Liste hinzu
-    """
+    """US-01: Erfasst einen Vertrag und fügt diesen der Liste hinzu"""
     terminal.clear_screen()
     terminal.zeige_titel("Neuen Vertrag erfassen")
 
@@ -139,9 +135,7 @@ def notitz_erfassen():
 
 
 def uebersicht_anzeigen(vertraege):
-    """
-    US-02 Formatierte Tabellenanzeige aller Verträge
-    """
+    """US-02 Formatierte Tabellenanzeige aller Verträge"""
     terminal.clear_screen()
     terminal.zeige_titel("Gesamtübersicht aller Verträge")
     if not vertraege:
@@ -157,9 +151,7 @@ def uebersicht_anzeigen(vertraege):
 
 
 def vertrag_bearbeiten(vertraege):
-    """
-    US-03 Bearbeiten eines bestehenden Vertrag
-    """
+    """US-03 Bearbeiten eines bestehenden Vertrag"""
     terminal.clear_screen()
     terminal.zeige_titel("Vertrag bearbeiten")
 
@@ -282,9 +274,7 @@ def vertragsdaten_aktualisieren(ziel):
 
 
 def vertrag_loeschen(vertraege):
-    """
-    US-09: Löscht einen Vertrag nach ID
-    """
+    """US-09: Löscht einen Vertrag nach ID"""
     terminal.clear_screen()
     terminal.zeige_titel("Vertrag löschen")
 
