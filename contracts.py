@@ -10,26 +10,63 @@ import storage
 
 def vertrag_erfassen(vertraege):
     """
-    US-01 Erfässt einen Vertrag und fügt diesen der Liste hinzu
+    US-01: Erfasst einen Vertrag und fügt diesen der Liste hinzu
     """
     terminal.clear_screen()
     terminal.zeige_titel("Neuen Vertrag erfassen")
 
-    # Fortlaufende ID erstellen
-    neue_id = max([v['id'] for v in vertraege], default=0) + 1
+    neue_id = fortlaufende_ID_erstellen(vertraege)
+    name = vertragnamen_erfassen()
+    kategorie = kategorie_erfassen()
+    betrag = betrag_erfassen() 
+    rhythmus = zahlungsrhythmus_erfassen()
+    ablaufdatum = ablaufdatum_erfassen()
+    frist_tage = kuendigungsfrist_erfassen()
+    notiz = notitz_erfassen()
 
-    # Erfassen des Namen
+    # Vertrag dem Dictionarie hinzufügen
+    neuer_vertrag = {
+        "id": neue_id,
+        "name": name,
+        "kategorie": kategorie,
+        "betrag": betrag,
+        "rhythmus": rhythmus,
+        "ablaufdatum": ablaufdatum,
+        "frist_tage": frist_tage,
+        "notiz": notiz,
+    }
+
+    vertraege.append(neuer_vertrag)
+    storage.daten_speichern(vertraege)
+    print(f"Vertrag {name} erfolgreich erfasst.")
+    terminal.wait_2s()
+
+
+def fortlaufende_ID_erstellen(vertraege):
+    """Erstellt eine Fortlaufende ID für den Vertrag"""
+    neue_id = max([v['id'] for v in vertraege], default=0) + 1
+    return neue_id
+
+
+def vertragnamen_erfassen():
+    """Erfasst einen neuen Namen für einen Vertrag"""
     name = input("Name des Vertages / Abo: ").strip()
     while not name:
         print("Der Name darf nicht leer sein!")
         name = input("Name des Vertrages / Abo: ").strip()
+    return name
 
-    # Erfassen der Kategorie
+
+def kategorie_erfassen():
+    """Erfasst eine neue Kategorie für einen Vertrag"""
     kategorie = input("Kategorie (z.B. Streaming, Krankenkasse) [Standard: Sonstiges]: ").strip().capitalize()
     if not kategorie:
         kategorie = "Sonstiges"
+    return kategorie
 
-    # Betrag erfassen
+
+def betrag_erfassen():
+    """Erfasst einen Betrag für den Vertrag"""
     while True:
         try:
             betrag_eingabe = input("Betrag in CHF (z.B. 17.90): ").strip()
@@ -40,15 +77,21 @@ def vertrag_erfassen(vertraege):
                 break
         except ValueError:
             print(terminal.MSG_POSITIVE_ZAHL)
+    return betrag
 
-    # Zahlungsrythmus erfassen 
+
+def zahlungsrhythmus_erfassen():
+    """Erfasst einen neuen Zahlungsrhythmus für """
     rhythmus_eingabe = input("Zahlungsrhythmus ([m]onatlich / [j]ährlich) [Standard: m]: ").strip().lower()
     if rhythmus_eingabe in ["j", "jährlich", "jaehrlich"]:
         rhythmus = "jährlich"
     else:
         rhythmus = "monatlich"
+    return rhythmus
 
-    # Ablaufdatum erfassen (optional) mit Überprüfung
+
+def ablaufdatum_erfassen():
+    """Erfasst ein neues Ablaufdatum für einen Vertrag"""
     while True:
         ablaufdatum = input("Ablaufdatum (YYYY-MM-DD, z.B. 2026-12-13) [optional]: ").strip()
         if not ablaufdatum:
@@ -68,8 +111,11 @@ def vertrag_erfassen(vertraege):
             break
         except ValueError:
             print(terminal.MSG_DATUM_UNGUELTIG)
+    return ablaufdatum
 
-    # Kündigungsfrist in Tagen angeben
+
+def kuendigungsfrist_erfassen():
+    """Erfasst eine neue Kündigungsfrist für einen Vertrag"""
     while True:
         try:
             frist_eingabe = input("Kündigungsfrist in Tagen (z.B. 60) [Standard: 30]: ").strip()
@@ -83,26 +129,12 @@ def vertrag_erfassen(vertraege):
                 break
         except ValueError:
             print(terminal.MSG_UNGUELTIGE_EINGABE)
+    return frist_tage
 
-    # Notitz erfassen (optional)
+
+def notitz_erfassen():
     notiz = input("Kurze Notitz (z.B. Kundennummer) [optional]: ").strip()
-
-    # Vertrag dem Dictionarie hinzufügen
-    neuer_vertrag = {
-        "id": neue_id,
-        "name": name,
-        "kategorie": kategorie,
-        "betrag": betrag,
-        "rhythmus": rhythmus,
-        "ablaufdatum": ablaufdatum,
-        "frist_tage": frist_tage,
-        "notiz": notiz,
-    }
-
-    vertraege.append(neuer_vertrag)
-    storage.daten_speichern(vertraege)
-    print(f"Vertrag {name} erfolgreich erfasst.")
-    terminal.wait_2s()
+    return notiz
 
 
 def uebersicht_anzeigen(vertraege):
@@ -138,30 +170,39 @@ def vertrag_bearbeiten(vertraege):
     # Übersicht für die Aktuellen Verträge anzeigen
     terminal.zeige_tabelle(vertraege)
 
-    # Prüfung Eingabe (Zahl)
+    ziel = vertrag_suchen_id(vertraege)
+    if not ziel:
+        return
+    
+    print(f"\nBearbeite Vertrag '{ziel['name']}'. [Enter = alten Wert behalten]\n")
+
+    vertragsdaten_aktualisieren(ziel)
+
+    storage.daten_speichern(vertraege)
+    print(f"\nVertrag '{ziel['name']}' erfolgreich aktualisiert.")
+    terminal.wait_2s()
+
+
+def vertrag_suchen_id(vertraege):
+    """Fragt nach der ID des Vertrags und gibt diesen zurück oder None"""
     try:
-        ziel_id = int(input("Gib die ID des zu bearbeitenden Vertrag ein: "))
+            ziel_id = int(input("Gib die ID des Vertrags ein: "))
     except ValueError:
         print(terminal.MSG_UNGUELTIGE_EINGABE)
         terminal.wait_2s()
-        return
+        return None
+
+    for vertrag in vertraege:
+        if vertrag['id'] == ziel_id:
+            return vertrag
     
-    ziel = None
-    for v in vertraege:
-        if v["id"] == ziel_id:
-            ziel = v
-            break
-
     # Prüfung eingegebene Zahl in Vertrag IDs vorhanden
-    if ziel is None:
-        print(f"Vertrag mit ID {ziel_id} nicht gefunden.")
-        terminal.wait_2s()
-        return
-    print(f"\nBearbeite Vertrag '{ziel['name']}'. [Enter = alten Wert behalten]\n")
+    print(f"Vertrag mit ID {ziel_id} nicht gefunden.")
+    terminal.wait_2s()
+    return None
 
-    # Felder einzeln druchgehen zum bearbeiten
 
-    # Name
+def vertragsdaten_aktualisieren(ziel):
     eingabe = input(f"Name [{ziel['name']}]: ").strip()
     if eingabe:
         ziel["name"] = eingabe
@@ -236,10 +277,6 @@ def vertrag_bearbeiten(vertraege):
     if eingabe:
         ziel['notiz'] = eingabe
 
-    storage.daten_speichern(vertraege)
-    print(f"\nVertrag '{ziel['name']}' erfolgreich aktualisiert.")
-    terminal.wait_2s()
-
 
 def vertrag_loeschen(vertraege):
     """
@@ -247,35 +284,28 @@ def vertrag_loeschen(vertraege):
     """
     terminal.clear_screen()
     terminal.zeige_titel("Vertrag löschen")
+
     if not vertraege:
-            print(terminal.MSG_KEINE_VERTRAEGE)
-            terminal.wait_2s()
-            return
+        print(terminal.MSG_KEINE_VERTRAEGE)
+        terminal.wait_2s()
+        return
 
     # Übersicht aller Verträge anzeigen
     print("\nVorhandene Verträge:")
     terminal.zeige_tabelle(vertraege)
 
-    # Prüfung Eingabe (Zahl)    
-    try:
-        ziel_id = int(input("Gebe die ID des zu löschenden Vertrages ein: "))
-    except ValueError:
-        print(terminal.MSG_UNGUELTIGE_EINGABE)
-        terminal.wait_2s()
+    # Prüfung Eingabe (Zahl)
+    ziel = vertrag_suchen_id(vertraege)
+    if not ziel:
         return
 
-    # Prüfung eingegebene Zahl & bei gültigkeit löschung Vertrag
-    for v in vertraege:
-        if v["id"] == ziel_id:
-            bestaetigung = (input(f"Möchtest du '{v['name']}' wirklich löschen? (j/n): ").strip().lower())
-            if bestaetigung == "j":
-                vertraege.remove(v)
-                storage.daten_speichern(vertraege)
-                print("Vertrag erfolgreich gelöscht.")
-                terminal.wait_2s()
-            else:
-                print("Löschen abgebrochen.")
-                terminal.wait_2s()
-            return
-    print(f"Vertrag mit ID {ziel_id} nicht gefunden.")
-    terminal.wait_2s()
+    bestaetigung = (input(f"Möchtest du '{ziel['name']}' wirklich löschen? (j/n): ").strip().lower())
+
+    if bestaetigung == "j":
+        vertraege.remove(ziel)
+        storage.daten_speichern(vertraege)
+        print("Vertag erfolgreich gelöscht.")
+        terminal.wait_2s()
+    else:
+        print("Löschen abgebrochen.")
+        terminal.wait_2s()
