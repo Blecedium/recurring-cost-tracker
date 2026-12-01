@@ -17,16 +17,16 @@ MSG_SUBMENU_ZAHLEN_UNGUELTIG = "\nUngültige Eingabe. Bitte eine Zahl (0-5) eing
 MSG_DATUM_UNGUELTIG = "\nUngültiges Formatt! Bitte YYYY-MM-DD eingeben (z.B. 2026-12-13)."
 
 
-def clear_screen():
+def bildschirm_leeren():
     """Funktion um das Terminal zu leeren"""
     command = "cls" if os.name == "nt" else "clear"
     subprocess.run(command, shell=True)
     print("\n")
 
 
-def show_menu():
+def zeige_menu():
     """Gibt das Menu in der Konsole aus"""
-    clear_screen()
+    bildschirm_leeren()
     print("=" * 35)
     print("   RECURRING COST TRACKER")
     print("=" * 35)
@@ -39,9 +39,9 @@ def show_menu():
     print("=" * 35)
 
 
-def show_submenu():
+def zeige_untermenu():
     """Gibt das Untermenü für die Anzeigen Funktionen aus"""
-    clear_screen()
+    bildschirm_leeren()
     print("=" * 35)
     print("  VERTRÄGE ANZEIGEN UND AUSWERTEN")
     print("=" * 35)
@@ -54,12 +54,12 @@ def show_submenu():
     print("=" * 35)
 
 
-def wait_2s():
+def warte_2s():
     """Lässt das Terminal 2 Sek. warten"""
     time.sleep(2)
 
 
-def wait_4s():
+def warte_4s():
     """Lässt das Terminal 4 Sek. warten"""
     time.sleep(4)
 

@@ -10,7 +10,7 @@ from modules import terminal
 
 def main():
     """Zur Steuerung der Konsole und für den Kontrollfluss."""
-    terminal.clear_screen()
+    terminal.bildschirm_leeren()
     terminal.zeige_willkommen()
 
     vertraege = storage.daten_laden()
@@ -20,28 +20,28 @@ def main():
     if hat_warnung:
         terminal.pause_enter()
     else:
-        terminal.wait_4s()
+        terminal.warte_4s()
 
     while True:
-        terminal.show_menu()
-        choice = terminal.menu_auswahl_abfrage(5)
+        terminal.zeige_menu()
+        auswahl = terminal.menu_auswahl_abfrage(5)
 
-        if choice == 1:
+        if auswahl == 1:
             contracts.vertrag_erfassen(vertraege)
-        elif choice == 2:
+        elif auswahl == 2:
             search_filter.untermenu_anzeigen(vertraege)
-        elif choice == 3:
+        elif auswahl == 3:
             contracts.vertrag_bearbeiten(vertraege)
-        elif choice == 4:
+        elif auswahl == 4:
             contracts.vertrag_loeschen(vertraege)
-        elif choice == 5:
+        elif auswahl == 5:
             calculations.monatsauswertung_anzeigen(vertraege)
-        elif choice == 0:
+        elif auswahl == 0:
             terminal.programm_ende(vertraege)
             break
         else:
             print(terminal.MSG_MENU_ZAHLEN_UNGUELTIG)
-            terminal.wait_2s()
+            terminal.warte_2s()
 
 if __name__ == "__main__":
     main()

@@ -8,7 +8,7 @@ from modules import storage
 
 def vertrag_erfassen(vertraege):
     """US-01: Erfasst einen Vertrag und fügt diesen der Liste hinzu"""
-    terminal.clear_screen()
+    terminal.bildschirm_leeren()
     terminal.zeige_titel("Neuen Vertrag erfassen")
 
     neue_id = fortlaufende_ID_erstellen(vertraege)
@@ -35,7 +35,7 @@ def vertrag_erfassen(vertraege):
     vertraege.append(neuer_vertrag)
     storage.daten_speichern(vertraege)
     print(f"Vertrag {name} erfolgreich erfasst.")
-    terminal.wait_2s()
+    terminal.warte_2s()
 
 
 def fortlaufende_ID_erstellen(vertraege):
@@ -136,11 +136,11 @@ def notitz_erfassen():
 
 def uebersicht_anzeigen(vertraege):
     """US-02 Formatierte Tabellenanzeige aller Verträge"""
-    terminal.clear_screen()
+    terminal.bildschirm_leeren()
     terminal.zeige_titel("Gesamtübersicht aller Verträge")
     if not vertraege:
         print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.wait_2s()
+        terminal.warte_2s()
         return
 
     # Verträge in einer Liste mit Überschriften ausgegeben
@@ -152,12 +152,12 @@ def uebersicht_anzeigen(vertraege):
 
 def vertrag_bearbeiten(vertraege):
     """US-03 Bearbeiten eines bestehenden Vertrag"""
-    terminal.clear_screen()
+    terminal.bildschirm_leeren()
     terminal.zeige_titel("Vertrag bearbeiten")
 
     if not vertraege:
         print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.wait_2s()
+        terminal.warte_2s()
         return
 
     # Übersicht für die Aktuellen Verträge anzeigen
@@ -173,7 +173,7 @@ def vertrag_bearbeiten(vertraege):
 
     storage.daten_speichern(vertraege)
     print(f"\nVertrag '{ziel['name']}' erfolgreich aktualisiert.")
-    terminal.wait_2s()
+    terminal.warte_2s()
 
 
 def vertrag_suchen_id(vertraege):
@@ -182,7 +182,7 @@ def vertrag_suchen_id(vertraege):
             ziel_id = int(input("Gib die ID des Vertrags ein: "))
     except ValueError:
         print(terminal.MSG_UNGUELTIGE_EINGABE)
-        terminal.wait_2s()
+        terminal.warte_2s()
         return None
 
     for vertrag in vertraege:
@@ -191,7 +191,7 @@ def vertrag_suchen_id(vertraege):
     
     # Prüfung eingegebene Zahl in Vertrag IDs vorhanden
     print(f"Vertrag mit ID {ziel_id} nicht gefunden.")
-    terminal.wait_2s()
+    terminal.warte_2s()
     return None
 
 
@@ -275,12 +275,12 @@ def vertragsdaten_aktualisieren(ziel):
 
 def vertrag_loeschen(vertraege):
     """US-09: Löscht einen Vertrag nach ID"""
-    terminal.clear_screen()
+    terminal.bildschirm_leeren()
     terminal.zeige_titel("Vertrag löschen")
 
     if not vertraege:
         print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.wait_2s()
+        terminal.warte_2s()
         return
 
     # Übersicht aller Verträge anzeigen
@@ -298,7 +298,7 @@ def vertrag_loeschen(vertraege):
         vertraege.remove(ziel)
         storage.daten_speichern(vertraege)
         print("Vertag erfolgreich gelöscht.")
-        terminal.wait_2s()
+        terminal.warte_2s()
     else:
         print("Löschen abgebrochen.")
-        terminal.wait_2s()
+        terminal.warte_2s()

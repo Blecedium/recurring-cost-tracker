@@ -8,11 +8,11 @@ from modules import calculations
 
 def kategorie_filtern(vertraege):
     """US-07: Nach Kategorie filtern"""
-    terminal.clear_screen()
+    terminal.bildschirm_leeren()
     terminal.zeige_titel("Nach Kategorie filtern")
     if not vertraege:
         print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.wait_2s()
+        terminal.warte_2s()
         return
     
     # Leere Liste & keine Duplikate
@@ -27,7 +27,7 @@ def kategorie_filtern(vertraege):
             gefundene.append(vertrag)
 
     # Ergebnisse in einer Liste ausgegeben
-    terminal.clear_screen()
+    terminal.bildschirm_leeren()
     terminal.zeige_titel(f"Verträge in Kategorie '{gewaehlte_kat}'")
     terminal.zeige_tabelle(gefundene)
 
@@ -59,18 +59,18 @@ def kategorie_auswaehlen(vertraege):
         return kategorien[index]
     except (ValueError, IndexError):
         print("Ungültige Auswahl! Bitte eine gültige Zahl aus der Liste eintragen.")
-        terminal.wait_2s()
+        terminal.warte_2s()
         return None
 
 
 def kurze_fristen_anzeigen(vertraege):
     """US-08 Kündigungsfrist überprüfen"""
-    terminal.clear_screen()
+    terminal.bildschirm_leeren()
     terminal.zeige_titel("Verträge mit kurzer Kündigungsfrist (<= 30 Tage)")
 
     if not vertraege:
         print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.wait_2s()
+        terminal.warte_2s()
         return
 
     # Filtern nach Frist <= 30 Tage
@@ -89,13 +89,13 @@ def kurze_fristen_anzeigen(vertraege):
 
 def kosten_sortieren(vertraege):
     """"Sortiert die vorhandenen Verträge nach den Monatskosten (teuerste zu oberst)"""
-    terminal.clear_screen()
+    terminal.bildschirm_leeren()
     terminal.zeige_titel("VERTRÄGE NACH KOSTEN SORTIERT (TEUERSTE ZUERST)")
 
     # Prüfen, ob die Liste leer ist
     if not vertraege:
         print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.wait_2s()
+        terminal.warte_2s()
         return
 
     sortierte_vertraege = vertraege_sortieren_kosten(vertraege)
@@ -143,12 +143,12 @@ def untermenu_anzeigen(vertraege):
     # Falls keine Verträge vorhanden sind, direkt abweisen
     if not vertraege:
         print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.wait_2s()
+        terminal.warte_2s()
         return
 
     # Eingabe aufforderung und prüfung der Eingabe
     while True:
-        terminal.show_submenu()
+        terminal.zeige_untermenu()
         sub_choice = terminal.menu_auswahl_abfrage(5)
 
         if sub_choice == 1:
@@ -165,12 +165,12 @@ def untermenu_anzeigen(vertraege):
             break
         else:
             print(terminal.MSG_SUBMENU_ZAHLEN_UNGUELTIG)
-            terminal.wait_2s()
+            terminal.warte_2s()
 
 
 def vertrag_suchen(vertraege):
     """US-11: Nach dem Namen eines Abos suchen"""
-    terminal.clear_screen()
+    terminal.bildschirm_leeren()
     terminal.zeige_titel("VERTRAG NACH NAMEN SUCHEN")
 
     if not vertraege:

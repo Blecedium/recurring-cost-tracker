@@ -134,7 +134,7 @@ def budget_pruefen(vertraege, max_budget):
 def monatsauswertung_anzeigen(vertraege):
     """Kombinierte Funktion
     Monats- und Budgetauswertung"""
-    terminal.clear_screen()
+    terminal.bildschirm_leeren()
     budget_anpassen()
     print()
     monatsueberblick_anzeigen(vertraege)
