@@ -39,6 +39,79 @@ def vertrag_erfassen(vertraege):
     terminal.warte_2s()
 
 
+def uebersicht_anzeigen(vertraege):
+    """US-02 Formatierte Tabellenanzeige aller Verträge"""
+    terminal.bildschirm_leeren()
+    terminal.zeige_titel("Gesamtübersicht aller Verträge")
+    if not vertraege:
+        print(terminal.MSG_KEINE_VERTRAEGE)
+        terminal.warte_2s()
+        return
+
+    # Verträge in einer Liste mit Überschriften ausgegeben
+    terminal.zeige_tabelle(vertraege)
+
+    # Warten auf Input
+    terminal.pause_enter()
+
+
+def vertrag_bearbeiten(vertraege):
+    """US-03 Bearbeiten eines bestehenden Vertrag"""
+    terminal.bildschirm_leeren()
+    terminal.zeige_titel("Vertrag bearbeiten")
+
+    if not vertraege:
+        print(terminal.MSG_KEINE_VERTRAEGE)
+        terminal.warte_2s()
+        return
+
+    # Übersicht für die Aktuellen Verträge anzeigen
+    terminal.zeige_tabelle(vertraege)
+
+    ziel = vertrag_suchen_id(vertraege)
+    if not ziel:
+        return
+    
+    print(f"\nBearbeite Vertrag '{ziel[config.KEY_NAME]}'. [Enter = alten Wert behalten]\n")
+
+    vertragsdaten_aktualisieren(ziel)
+
+    storage.daten_speichern(vertraege)
+    print(f"\nVertrag '{ziel[config.KEY_NAME]}' erfolgreich aktualisiert.")
+    terminal.warte_2s()
+
+
+def vertrag_loeschen(vertraege):
+    """US-09: Löscht einen Vertrag nach ID"""
+    terminal.bildschirm_leeren()
+    terminal.zeige_titel("Vertrag löschen")
+
+    if not vertraege:
+        print(terminal.MSG_KEINE_VERTRAEGE)
+        terminal.warte_2s()
+        return
+
+    # Übersicht aller Verträge anzeigen
+    print("\nVorhandene Verträge:")
+    terminal.zeige_tabelle(vertraege)
+
+    # Prüfung Eingabe (Zahl)
+    ziel = vertrag_suchen_id(vertraege)
+    if not ziel:
+        return
+
+    bestaetigung = (input(f"Möchtest du '{ziel[config.KEY_NAME]}' wirklich löschen? (j/n): ").strip().lower())
+
+    if bestaetigung == "j":
+        vertraege.remove(ziel)
+        storage.daten_speichern(vertraege)
+        print("Vertag erfolgreich gelöscht.")
+        terminal.warte_2s()
+    else:
+        print("Löschen abgebrochen.")
+        terminal.warte_2s()
+
+
 def fortlaufende_ID_erstellen(vertraege):
     """Erstellt eine Fortlaufende ID für den Vertrag"""
     neue_id = max([v[config.KEY_ID] for v in vertraege], default=0) + 1
@@ -133,48 +206,6 @@ def notitz_erfassen():
     """Erfasst eine neue Notitz für einen Vertrag"""
     notiz = input("Kurze Notitz (z.B. Kundennummer) [optional]: ").strip()
     return notiz
-
-
-def uebersicht_anzeigen(vertraege):
-    """US-02 Formatierte Tabellenanzeige aller Verträge"""
-    terminal.bildschirm_leeren()
-    terminal.zeige_titel("Gesamtübersicht aller Verträge")
-    if not vertraege:
-        print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.warte_2s()
-        return
-
-    # Verträge in einer Liste mit Überschriften ausgegeben
-    terminal.zeige_tabelle(vertraege)
-
-    # Warten auf Input
-    terminal.pause_enter()
-
-
-def vertrag_bearbeiten(vertraege):
-    """US-03 Bearbeiten eines bestehenden Vertrag"""
-    terminal.bildschirm_leeren()
-    terminal.zeige_titel("Vertrag bearbeiten")
-
-    if not vertraege:
-        print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.warte_2s()
-        return
-
-    # Übersicht für die Aktuellen Verträge anzeigen
-    terminal.zeige_tabelle(vertraege)
-
-    ziel = vertrag_suchen_id(vertraege)
-    if not ziel:
-        return
-    
-    print(f"\nBearbeite Vertrag '{ziel[config.KEY_NAME]}'. [Enter = alten Wert behalten]\n")
-
-    vertragsdaten_aktualisieren(ziel)
-
-    storage.daten_speichern(vertraege)
-    print(f"\nVertrag '{ziel[config.KEY_NAME]}' erfolgreich aktualisiert.")
-    terminal.warte_2s()
 
 
 def vertrag_suchen_id(vertraege):
@@ -272,34 +303,3 @@ def vertragsdaten_aktualisieren(ziel):
     eingabe = input(f"Notiz [{ziel[config.KEY_NOTIZ]}]: ").strip()
     if eingabe:
         ziel[config.KEY_NOTIZ] = eingabe
-
-
-def vertrag_loeschen(vertraege):
-    """US-09: Löscht einen Vertrag nach ID"""
-    terminal.bildschirm_leeren()
-    terminal.zeige_titel("Vertrag löschen")
-
-    if not vertraege:
-        print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.warte_2s()
-        return
-
-    # Übersicht aller Verträge anzeigen
-    print("\nVorhandene Verträge:")
-    terminal.zeige_tabelle(vertraege)
-
-    # Prüfung Eingabe (Zahl)
-    ziel = vertrag_suchen_id(vertraege)
-    if not ziel:
-        return
-
-    bestaetigung = (input(f"Möchtest du '{ziel[config.KEY_NAME]}' wirklich löschen? (j/n): ").strip().lower())
-
-    if bestaetigung == "j":
-        vertraege.remove(ziel)
-        storage.daten_speichern(vertraege)
-        print("Vertag erfolgreich gelöscht.")
-        terminal.warte_2s()
-    else:
-        print("Löschen abgebrochen.")
-        terminal.warte_2s()
