@@ -171,16 +171,16 @@ def untermenu_anzeigen(vertraege):
 def vertrag_suchen(vertraege):
     """US-11: Nach dem Namen eines Abos suchen"""
     terminal.clear_screen()
-    print("\n--- VERTRAG NACH NAMEN SUCHEN ---")
+    terminal.zeige_titel("VERTRAG NACH NAMEN SUCHEN")
 
     if not vertraege:
-        print("Keine Verträge vorhanden.")
-        input("\nDrücke [ENTER], um zum Hauptmenü zurückzukehren...")
+        print(terminal.MSG_KEINE_VERTRAEGE)
+        terminal.pause_enter()
         return
     suchbegriff = input("Suchbegriff eingeben (z.B. Spotify): ").strip().lower()
     
     while not suchbegriff:
-        print("Der Suchbegriff darf nicht leer sein!")
+        print(terminal.MSG_UNGUELTIGE_EINGABE)
         suchbegriff = input("Suchbegriff eingeben (z.B. Spotify): ").strip().lower()
 
     gefundene = []
@@ -190,12 +190,9 @@ def vertrag_suchen(vertraege):
 
     print()
     if not gefundene:
-        print(f'Kein Vertrag mit dem Suchbegriff "{suchbegriff}" gefunden.')
+        print(f"Kein Vertrag mit dem Suchbegriff '{suchbegriff}' gefunden.")
     else:
-        print(f"--- Suchergebnisse für '{suchbegriff}' ---")
-        print(f"{'ID':<4} | {'Name':<15} | {'Kategorie':<12} | {'Betrag':<10} | {'Frist':<8} | {'Notiz'}")
-        print("=" * 70)
-        for v in gefundene:
-            print(f"{v['id']:<4} | {v['name']:<15} | {v['kategorie']:<12} | {v['betrag']:<7.2f} CHF | {v['frist_tage']:<4} Tage | {v['notiz']}")
+        terminal.zeige_titel(f"Suchergebnisse für '{suchbegriff}'")
+        terminal.zeige_tabelle(gefundene)
 
-    input("\nDrücke [ENTER], um zum Hauptmenü zurückzukehren...")
+    terminal.pause_enter()
