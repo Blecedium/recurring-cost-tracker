@@ -4,6 +4,7 @@
 from modules import terminal
 from modules import contracts
 from modules import calculations
+from modules import config
 
 
 def kategorie_filtern(vertraege):
@@ -23,7 +24,7 @@ def kategorie_filtern(vertraege):
     # Gefundene Verträge in neuer Liste sammeln
     gefundene = []
     for vertrag in vertraege:
-           if vertrag["kategorie"] == gewaehlte_kat:
+           if vertrag[config.KEY_KATEGORIE] == gewaehlte_kat:
             gefundene.append(vertrag)
 
     # Ergebnisse in einer Liste ausgegeben
@@ -40,8 +41,8 @@ def kategorie_auswaehlen(vertraege):
     gibt die Ausgewähle Kategorie dann zurück oder None"""
     kategorien = []
     for vertrag in vertraege:
-        if vertrag["kategorie"] not in kategorien:
-            kategorien.append(vertrag["kategorie"])
+        if vertrag[config.KEY_KATEGORIE] not in kategorien:
+            kategorien.append(vertrag[config.KEY_KATEGORIE])
 
     # Verfügbare Kategorien angeben
     print("Verfügbare Kategorien")
@@ -76,7 +77,7 @@ def kurze_fristen_anzeigen(vertraege):
     # Filtern nach Frist <= 30 Tage
     kurze_fristen = []
     for vertrag in vertraege:
-        if vertrag["frist_tage"] <= 30:
+        if vertrag[config.KEY_FRIST] <= 30:
             kurze_fristen.append(vertrag)
 
     if not kurze_fristen:
@@ -104,8 +105,8 @@ def kosten_sortieren(vertraege):
     print(f"{'ID':<4} | {'Name':<15} | {'Kategorie':<12} | {'Monatsbetrag':<14} | {'Notiz'}")
     print("=" * 70)
     for v in sortierte_vertraege:
-        monats_chf = calculations.monatsbetrag_berechnen(v["betrag"], v["rhythmus"])
-        print(f"{v['id']:<4} | {v['name']:<15} | {v['kategorie']:<12} | {monats_chf:<10.2f} CHF | {v['notiz']}")
+        monats_chf = calculations.monatsbetrag_berechnen(v[config.KEY_BETRAG], v[config.KEY_RHYTHMUS])
+        print(f"{v[config.KEY_ID]:<4} | {v[config.KEY_NAME]:<15} | {v[config.KEY_KATEGORIE]:<12} | {monats_chf:<10.2f} CHF | {v[config.KEY_NOTIZ]}")
     print("=" * 70)
 
     # Pause via Input(), bis der Nutzer Enter drückt
@@ -123,10 +124,10 @@ def vertraege_sortieren_kosten(vertraege):
         for j in range(i + 1, anzahl):
             # Monatskosten über calculations funktion berechnen
             preis_j = calculations.monatsbetrag_berechnen(
-                sortierte_vertraege[j]["betrag"], sortierte_vertraege[j]["rhythmus"]
+                sortierte_vertraege[j][config.KEY_BETRAG], sortierte_vertraege[j][config.KEY_RHYTHMUS]
                 )
             preis_i = calculations.monatsbetrag_berechnen(
-                sortierte_vertraege[i]["betrag"], sortierte_vertraege[i]["rhythmus"]
+                sortierte_vertraege[i][config.KEY_BETRAG], sortierte_vertraege[i][config.KEY_RHYTHMUS]
                 )
 
             # Wenn hinterer Vertrag teurer, tauschen
@@ -185,7 +186,7 @@ def vertrag_suchen(vertraege):
 
     gefundene = []
     for vertrag in vertraege:
-        if suchbegriff in vertrag["name"].lower():
+        if suchbegriff in vertrag[config.KEY_NAME].lower():
             gefundene.append(vertrag)
 
     print()

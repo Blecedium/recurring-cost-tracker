@@ -27,14 +27,14 @@ def ablauf_erinnerung_pruefen(vertraege):
     wird direkt beim Start der Anwendung vor dem Hauptmenü eine Warnmeldung ausgegeben."""
     warnungen_vorhanden = False
     for vertrag in vertraege:
-        if "ablaufdatum" not in vertrag or not vertrag["ablaufdatum"]:
+        if config.KEY_ABLAUFDATUM not in vertrag or not vertrag[config.KEY_ABLAUFDATUM]:
             continue
 
-        verbleibende_tage = tage_bis_datum(vertrag["ablaufdatum"])
+        verbleibende_tage = tage_bis_datum(vertrag[config.KEY_ABLAUFDATUM])
 
         # liegt in 7 oder weniger Tagen in der Zukunft (0 bis 7 Tage)
         if 0 <= verbleibende_tage <= 7:
-            print(f"Warnung: Das Abonnement '{vertrag['name']}' läuft in {verbleibende_tage} Tagen ab am {vertrag['ablaufdatum']}!")
+            print(f"Warnung: Das Abonnement '{vertrag[config.KEY_NAME]}' läuft in {verbleibende_tage} Tagen ab am {vertrag[config.KEY_ABLAUFDATUM]}!")
             warnungen_vorhanden = True
     if warnungen_vorhanden:
         print("=" * 35)
@@ -65,7 +65,7 @@ def monatsueberblick_anzeigen(vertraege):
     # Alle eindeutigen Kategorien sammeln
     kategorien = set()
     for vertrag in vertraege:
-        kategorien.add(vertrag["kategorie"])
+        kategorien.add(vertrag[config.KEY_KATEGORIE])
 
     gesamttotal = 0.0
     terminal.zeige_titel("Finanzieller Monatsüberblick")
@@ -75,10 +75,11 @@ def monatsueberblick_anzeigen(vertraege):
         zwischensumme = 0.0
 
         for vertrag in vertraege:
-            if vertrag["kategorie"] == kat:
-                monatlicher_anteil = monatsbetrag_berechnen(vertrag["betrag"], vertrag["rhythmus"])
+            if vertrag[config.KEY_KATEGORIE] == kat:
+                monatlicher_anteil = monatsbetrag_berechnen(vertrag[config.KEY_BETRAG], vertrag[config.KEY_RHYTHMUS])
                 zwischensumme += monatlicher_anteil
-                print(f"  - {vertrag['name']}: CHF {monatlicher_anteil:.2f}/Mt. ({vertrag['betrag']:.2f} {vertrag['rhythmus']})")
+                print(f"  - {vertrag[config.KEY_NAME]}: CHF {monatlicher_anteil:.2f}/Mt. "
+                      f"({vertrag[config.KEY_BETRAG]:.2f} {vertrag[config.KEY_RHYTHMUS]})")
 
         print(f"--> Zwischensumme {kat}: CHF {zwischensumme:.2f}")
         gesamttotal += zwischensumme
@@ -122,7 +123,7 @@ def budget_pruefen(vertraege, max_budget):
 
     for vertrag in vertraege:
         monatliche_gesamtkosten += monatsbetrag_berechnen(
-            vertrag["betrag"], vertrag["rhythmus"]
+            vertrag[config.KEY_BETRAG], vertrag[config.KEY_RHYTHMUS]
         )
 
     grenzwert = max_budget * 0.90

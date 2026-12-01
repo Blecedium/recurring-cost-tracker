@@ -5,6 +5,7 @@ import os
 import subprocess
 import time
 from modules import storage
+from modules import config
 
 
 # Wiederkehrende Text-Variablen
@@ -101,16 +102,16 @@ def zeige_tabelle(vertraege):
 
     for vertrag in vertraege:
         # Wenn kein Ablaufdatum existiert dann "-"
-        ablauf = (vertrag["ablaufdatum"] if vertrag.get("ablaufdatum") else "-")
+        ablauf = (vertrag[config.KEY_ABLAUFDATUM] if vertrag.get(config.KEY_ABLAUFDATUM) else "-")
 
         # Rythmus Standard = monatlich
-        rhythmus = vertrag.get("rhythmus", "monatlich")
+        rhythmus = vertrag.get(config.KEY_RHYTHMUS, "monatlich")
 
         print(
-            f"{vertrag['id']:<4} | {vertrag['name']:<15} |"
-            f" {vertrag['kategorie']:<12} | {vertrag['betrag']:<7.2f} CHF |"
-            f" {rhythmus:<10} | {ablauf:<10} | {vertrag['frist_tage']:<4} Tage |"
-            f" {vertrag['notiz']}")
+            f"{vertrag[config.KEY_ID]:<4} | {vertrag[config.KEY_NAME]:<15} |"
+            f" {vertrag[config.KEY_KATEGORIE]:<12} | {vertrag[config.KEY_BETRAG]:<7.2f} CHF |"
+            f" {rhythmus:<10} | {ablauf:<10} | {vertrag[config.KEY_FRIST]:<4} Tage |"
+            f" {vertrag[config.KEY_NOTIZ]}")
     print("=" * 102)
 
 

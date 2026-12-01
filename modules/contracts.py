@@ -4,6 +4,7 @@
 from datetime import date
 from modules import terminal
 from modules import storage
+from modules import config
 
 
 def vertrag_erfassen(vertraege):
@@ -22,14 +23,14 @@ def vertrag_erfassen(vertraege):
 
     # Vertrag dem Dictionarie hinzufügen
     neuer_vertrag = {
-        "id": neue_id,
-        "name": name,
-        "kategorie": kategorie,
-        "betrag": betrag,
-        "rhythmus": rhythmus,
-        "ablaufdatum": ablaufdatum,
-        "frist_tage": frist_tage,
-        "notiz": notiz,
+        config.KEY_ID: neue_id,
+        config.KEY_NAME: name,
+        config.KEY_KATEGORIE: kategorie,
+        config.KEY_BETRAG: betrag,
+        config.KEY_RHYTHMUS: rhythmus,
+        config.KEY_ABLAUFDATUM: ablaufdatum,
+        config.KEY_FRIST: frist_tage,
+        config.KEY_NOTIZ: notiz
     }
 
     vertraege.append(neuer_vertrag)
@@ -40,7 +41,7 @@ def vertrag_erfassen(vertraege):
 
 def fortlaufende_ID_erstellen(vertraege):
     """Erstellt eine Fortlaufende ID für den Vertrag"""
-    neue_id = max([v['id'] for v in vertraege], default=0) + 1
+    neue_id = max([v[config.KEY_ID] for v in vertraege], default=0) + 1
     return neue_id
 
 
@@ -167,12 +168,12 @@ def vertrag_bearbeiten(vertraege):
     if not ziel:
         return
     
-    print(f"\nBearbeite Vertrag '{ziel['name']}'. [Enter = alten Wert behalten]\n")
+    print(f"\nBearbeite Vertrag '{ziel[config.KEY_NAME]}'. [Enter = alten Wert behalten]\n")
 
     vertragsdaten_aktualisieren(ziel)
 
     storage.daten_speichern(vertraege)
-    print(f"\nVertrag '{ziel['name']}' erfolgreich aktualisiert.")
+    print(f"\nVertrag '{ziel[config.KEY_NAME]}' erfolgreich aktualisiert.")
     terminal.warte_2s()
 
 
@@ -186,7 +187,7 @@ def vertrag_suchen_id(vertraege):
         return None
 
     for vertrag in vertraege:
-        if vertrag['id'] == ziel_id:
+        if vertrag[config.KEY_ID] == ziel_id:
             return vertrag
     
     # Prüfung eingegebene Zahl in Vertrag IDs vorhanden
@@ -198,18 +199,18 @@ def vertrag_suchen_id(vertraege):
 def vertragsdaten_aktualisieren(ziel):
     """Fragt, ob die aktuellen Angaben im bestehden Vertrag angepasst werden sollten
     und druch was diese ersetzt werden sollten."""
-    eingabe = input(f"Name [{ziel['name']}]: ").strip()
+    eingabe = input(f"Name [{ziel[config.KEY_NAME]}]: ").strip()
     if eingabe:
-        ziel["name"] = eingabe
+        ziel[config.KEY_NAME] = eingabe
 
     # Kategorie
-    eingabe = input(f"Kategorie [{ziel['kategorie']}]: ").strip().capitalize()
+    eingabe = input(f"Kategorie [{ziel[config.KEY_KATEGORIE]}]: ").strip().capitalize()
     if eingabe:
-        ziel["kategorie"] = eingabe
+        ziel[config.KEY_KATEGORIE] = eingabe
 
     # Betrag
     while True:
-        eingabe = input(f"Betrag in CHF [{ziel['betrag']:.2f}]: ").strip()
+        eingabe = input(f"Betrag in CHF [{ziel[config.KEY_BETRAG]:.2f}]: ").strip()
         if not eingabe:
             break
         try:
@@ -217,21 +218,21 @@ def vertragsdaten_aktualisieren(ziel):
             if neuer_betrag <= 0:
                 print(terminal.MSG_POSITIVE_ZAHL)
             else:
-                ziel['betrag'] = neuer_betrag
+                ziel[config.KEY_BETRAG] = neuer_betrag
                 break
         except ValueError:
             print(terminal.MSG_POSITIVE_ZAHL)
 
     # Zahlungsrythmus (monatlich / jährlich)
-    eingabe = input(f"Zahlungsrythmus (j/m) [{ziel['rhythmus']}]: ").strip().lower()
+    eingabe = input(f"Zahlungsrythmus (j/m) [{ziel[config.KEY_RHYTHMUS]}]: ").strip().lower()
     if eingabe in ["j", "jährlich", "jaehrlich"]:
-        ziel["rhythmus"] = "jährlich"
+        ziel[config.KEY_RHYTHMUS] = "jährlich"
     elif eingabe in ["m", "monatlich"]:
-        ziel['rhythmus'] = "monatlich"
+        ziel[config.KEY_RHYTHMUS] = "monatlich"
 
     # Ablaufdatum
     while True:
-        eingabe = input(f"Ablaufdatum [{ziel['ablaufdatum']}]: ").strip()
+        eingabe = input(f"Ablaufdatum [{ziel[config.KEY_ABLAUFDATUM]}]: ").strip()
         if not eingabe:
             break
 
@@ -246,7 +247,7 @@ def vertragsdaten_aktualisieren(ziel):
             tag = int(teile[2])
 
             date(jahr, monat, tag)
-            ziel["ablaufdatum"] = eingabe
+            ziel[config.KEY_ABLAUFDATUM] = eingabe
             break
 
         except ValueError:
@@ -254,7 +255,7 @@ def vertragsdaten_aktualisieren(ziel):
 
     # Kündigungsfrist
     while True:
-        eingabe = input(f"Kündigungsfrist in Tagen [{ziel['frist_tage']}]: ").strip()
+        eingabe = input(f"Kündigungsfrist in Tagen [{ziel[config.KEY_FRIST]}]: ").strip()
         if not eingabe:
             break
         try:
@@ -262,15 +263,15 @@ def vertragsdaten_aktualisieren(ziel):
             if neue_frist < 0:
                 print(terminal.MSG_POSITIVE_ZAHL)
             else:
-                ziel['frist_tage'] = neue_frist
+                ziel[config.KEY_FRIST] = neue_frist
                 break
         except ValueError:
             print(terminal.MSG_POSITIVE_ZAHL)
 
     # Notiz
-    eingabe = input(f"Notiz [{ziel['notiz']}]: ").strip()
+    eingabe = input(f"Notiz [{ziel[config.KEY_NOTIZ]}]: ").strip()
     if eingabe:
-        ziel['notiz'] = eingabe
+        ziel[config.KEY_NOTIZ] = eingabe
 
 
 def vertrag_loeschen(vertraege):
@@ -292,7 +293,7 @@ def vertrag_loeschen(vertraege):
     if not ziel:
         return
 
-    bestaetigung = (input(f"Möchtest du '{ziel['name']}' wirklich löschen? (j/n): ").strip().lower())
+    bestaetigung = (input(f"Möchtest du '{ziel[config.KEY_NAME]}' wirklich löschen? (j/n): ").strip().lower())
 
     if bestaetigung == "j":
         vertraege.remove(ziel)
