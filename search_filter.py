@@ -20,6 +20,28 @@ def kategorie_filtern(vertraege):
         return
     
     # Leere Liste & keine Duplikate
+    gewaehlte_kat = kategorie_auswaehlen(vertraege)
+    if not gewaehlte_kat:
+        return
+
+    # Gefundene Verträge in neuer Liste sammeln
+    gefundene = []
+    for vertrag in vertraege:
+           if vertrag["kategorie"] == gewaehlte_kat:
+            gefundene.append(vertrag)
+
+    # Ergebnisse in einer Liste ausgegeben
+    terminal.clear_screen()
+    terminal.zeige_titel(f"Verträge in Kategorie '{gewaehlte_kat}'")
+    terminal.zeige_tabelle(gefundene)
+
+    # Warten auf Input
+    terminal.pause_enter()
+
+
+def kategorie_auswaehlen(vertraege):
+    """Zeigt Kategorien an und lässt User eine auswählen
+    gibt die Ausgewähle Kategorie dann zurück oder None"""
     kategorien = []
     for vertrag in vertraege:
         if vertrag["kategorie"] not in kategorien:
@@ -38,25 +60,11 @@ def kategorie_filtern(vertraege):
         index = int(eingabe) - 1
         if index < 0:
             raise IndexError
-        gewaehlte_kat = kategorien[index]
+        return kategorien[index]
     except (ValueError, IndexError):
         print("Ungültige Auswahl! Bitte eine gültige Zahl aus der Liste eintragen.")
         terminal.wait_2s()
-        return
-
-    # Gefundene Verträge in neuer Liste sammeln
-    gefundene = []
-    for vertrag in vertraege:
-           if vertrag["kategorie"] == gewaehlte_kat:
-            gefundene.append(vertrag)
-
-    # Ergebnisse in einer Liste ausgegeben
-    terminal.clear_screen()
-    terminal.zeige_titel(f"Verträge in Kategorie '{gewaehlte_kat}'")
-    terminal.zeige_tabelle(gefundene)
-
-    # Warten auf Input
-    terminal.pause_enter()
+        return None
 
 
 def kurze_fristen_anzeigen(vertraege):
@@ -95,7 +103,21 @@ def kosten_sortieren(vertraege):
         terminal.wait_2s()
         return
 
-    
+    sortierte_vertraege = vertraege_sortieren_kosten(vertraege)
+
+    # Tabellenkopf mit f-Strings formatieren (< linksbündig)
+    print(f"{'ID':<4} | {'Name':<15} | {'Kategorie':<12} | {'Monatsbetrag':<14} | {'Notiz'}")
+    print("=" * 70)
+    for v in sortierte_vertraege:
+        monats_chf = calculations.monatsbetrag_berechnen(v["betrag"], v["rhythmus"])
+        print(f"{v['id']:<4} | {v['name']:<15} | {v['kategorie']:<12} | {monats_chf:<10.2f} CHF | {v['notiz']}")
+    print("=" * 70)
+
+    # Pause via Input(), bis der Nutzer Enter drückt
+    terminal.pause_enter()
+
+
+def vertraege_sortieren_kosten(vertraege):
     """Alias vs Copy: Mit slicing [:] eine echte Kopie anlegen,
     damit die Originale-Reihenfolge der Vertäge in vertraege nicht verändert wird."""
     sortierte_vertraege = vertraege[:]
@@ -104,7 +126,6 @@ def kosten_sortieren(vertraege):
     anzahl = len(sortierte_vertraege)
     for i in range(anzahl):
         for j in range(i + 1, anzahl):
-
             # Monatskosten über calculations funktion berechnen
             preis_j = calculations.monatsbetrag_berechnen(
                 sortierte_vertraege[j]["betrag"], sortierte_vertraege[j]["rhythmus"]
@@ -118,17 +139,7 @@ def kosten_sortieren(vertraege):
                 temp = sortierte_vertraege[i]
                 sortierte_vertraege[i] = sortierte_vertraege[j]
                 sortierte_vertraege[j] = temp
-
-    # Tabellenkopf mit f-Strings formatieren (< linksbündig)
-    print(f"{'ID':<4} | {'Name':<15} | {'Kategorie':<12} | {'Monatsbetrag':<14} | {'Notiz'}")
-    print("=" * 70)
-    for v in sortierte_vertraege:
-        monats_chf = calculations.monatsbetrag_berechnen(v["betrag"], v["rhythmus"])
-        print(f"{v['id']:<4} | {v['name']:<15} | {v['kategorie']:<12} | {monats_chf:<10.2f} CHF | {v['notiz']}")
-    print("=" * 70)
-
-    # Pause via Input(), bis der Nutzer Enter drückt
-    terminal.pause_enter()
+    return sortierte_vertraege
 
 
 def untermenu_anzeigen(vertraege):
@@ -169,10 +180,9 @@ def untermenu_anzeigen(vertraege):
             print(terminal.MSG_SUBMENU_ZAHLEN_UNGUELTIG)
             terminal.wait_2s()
 
-"""
-US-11: Nach dem Namen eines Abos suchen
-"""
+
 def vertrag_suchen(vertraege):
+    """US-11: Nach dem Namen eines Abos suchen"""
     terminal.clear_screen()
     print("\n--- VERTRAG NACH NAMEN SUCHEN ---")
 
