@@ -85,9 +85,9 @@ def zeige_willkommen():
 
 def menu_auswahl_abfrage(max_option):
     """Fragt die Menuabwahl ab und wandelt diese in eine Zahl um."""
-    choice_input = input(f"Bitte wähle eine Ansicht (0-{max_option}): ").strip()
+    eingabe = input(f"Bitte wähle eine Ansicht (0-{max_option}): ").strip()
     try:
-        return int(choice_input)
+        return int(eingabe)
     except ValueError:
         return -1
 

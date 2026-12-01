@@ -150,19 +150,19 @@ def untermenu_anzeigen(vertraege):
     # Eingabe aufforderung und prüfung der Eingabe
     while True:
         terminal.zeige_untermenu()
-        sub_choice = terminal.menu_auswahl_abfrage(5)
+        auswahl = terminal.menu_auswahl_abfrage(5)
 
-        if sub_choice == 1:
+        if auswahl == 1:
             contracts.uebersicht_anzeigen(vertraege)
-        elif sub_choice == 2:
+        elif auswahl == 2:
             kategorie_filtern(vertraege)
-        elif sub_choice == 3:
+        elif auswahl == 3:
             kurze_fristen_anzeigen(vertraege)
-        elif sub_choice == 4:
+        elif auswahl == 4:
             kosten_sortieren(vertraege)
-        elif sub_choice == 5:
+        elif auswahl == 5:
             vertrag_suchen(vertraege)
-        elif sub_choice == 0:
+        elif auswahl == 0:
             break
         else:
             print(terminal.MSG_SUBMENU_ZAHLEN_UNGUELTIG)
