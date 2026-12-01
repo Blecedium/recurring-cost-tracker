@@ -2,8 +2,8 @@
 
 
 from datetime import date
-import terminal
-import storage
+from modules import terminal
+from modules import storage
 
 
 def vertrag_erfassen(vertraege):

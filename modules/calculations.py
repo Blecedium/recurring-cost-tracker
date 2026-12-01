@@ -2,8 +2,8 @@
 
 
 from datetime import date
-import config
-import terminal
+from modules import config
+from modules import terminal
 
 
 def tage_bis_datum(ablaufdatum_str):

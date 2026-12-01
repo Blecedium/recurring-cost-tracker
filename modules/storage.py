@@ -2,7 +2,7 @@
 
 
 import json
-import config
+from modules import config
 
 
 def daten_laden():

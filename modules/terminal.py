@@ -4,7 +4,7 @@
 import os
 import subprocess
 import time
-import storage
+from modules import storage
 
 
 # Wiederkehrende Text-Variablen

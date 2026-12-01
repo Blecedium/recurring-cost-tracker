@@ -1,9 +1,9 @@
 """Auswertungs-, Filter- und Sortierfunktionen"""
 
 
-import terminal
-import contracts
-import calculations
+from modules import terminal
+from modules import contracts
+from modules import calculations
 
 
 def kategorie_filtern(vertraege):
