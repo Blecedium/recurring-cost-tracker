@@ -81,6 +81,15 @@ def zeige_willkommen():
     print("=" * 55 + "\n")
 
 
+def menu_auswahl_abfrage(max_option):
+    """Fragt die Menuabwahl aus und wandelt diese in eine Zahl um."""
+    choice_input = input(f"Bitte wähle eine Ansicht (0-{max_option}): ").strip()
+    try:
+        return int(choice_input)
+    except ValueError:
+        return -1
+
+
 def zeige_tabelle(vertraege):
     """Gibt eine formatierte Tabelle der Verträge aus inkl. Details"""
     print(
