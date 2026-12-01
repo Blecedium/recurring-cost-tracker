@@ -149,13 +149,7 @@ def untermenu_anzeigen(vertraege):
     # Eingabe aufforderung und prüfung der Eingabe
     while True:
         terminal.show_submenu()
-        choice_input = input("Bitte wähle eine Ansicht (0-5): ").strip()
-        try:
-            sub_choice = int(choice_input)
-        except ValueError:
-            print(terminal.MSG_SUBMENU_ZAHLEN_UNGUELTIG)
-            terminal.wait_2s()
-            continue
+        sub_choice = terminal.menu_auswahl_abfrage(5)
 
         if sub_choice == 1:
             contracts.uebersicht_anzeigen(vertraege)

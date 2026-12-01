@@ -24,13 +24,7 @@ def main():
 
     while True:
         terminal.show_menu()
-        choice_input = input("Bitte wähle eine Option (0-5): ").strip()
-        try:
-            choice = int(choice_input)
-        except ValueError:
-            print(terminal.MSG_MENU_ZAHLEN_UNGUELTIG)
-            terminal.wait_2s()
-            continue
+        choice = terminal.menu_auswahl_abfrage(5)
 
         if choice == 1:
             contracts.vertrag_erfassen(vertraege)
