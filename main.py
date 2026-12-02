@@ -1,20 +1,12 @@
 """Recurring Cost Tracker - Hauptprogramm"""
 
 
-<<<<<<< HEAD
-import calculations
-import config
-import contracts
-import search_filter
-import storage
-import terminal
-=======
 from modules import calculations
+from modules import config
 from modules import contracts
 from modules import search_filter
 from modules import storage
 from modules import terminal
->>>>>>> 3694455e36d92657adf8deb14410994d5a9f61de
 
 
 def main():

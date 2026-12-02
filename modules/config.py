@@ -1,7 +1,8 @@
 """Zentrale Konfiguration und Konstanten"""
 
 
-DATEI_PFAD = "vertraege.json"
+DATEI_PFAD = "vertraege.json
+BUDGET_PFAD = "budget.json"
 
 
 """Maximalbudget für die Budgetprüfung (US-06)"""
