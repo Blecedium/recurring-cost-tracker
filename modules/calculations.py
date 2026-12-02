@@ -2,12 +2,9 @@
 
 
 from datetime import date
-<<<<<<< HEAD:calculations.py
-from datetime import date
 from modules import config
 from modules import storage
 from modules import terminal
->>>>>>> 3694455e36d92657adf8deb14410994d5a9f61de:modules/calculations.py
 
 
 def tage_bis_datum(ablaufdatum_str):
