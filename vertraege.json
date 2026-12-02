@@ -28,5 +28,25 @@
         "ablaufdatum": "",
         "frist_tage": 0,
         "notiz": "12345"
+    },
+    {
+        "id": 4,
+        "name": "C:\\Users\\jjey9\\AppData\\Local\\Programs\\Python\\Python313\\python.exe \"c:/Users/jjey9/OneDrive/Dokumente/Programmier Projekt/recurring-cost-tracker/main.py\"",
+        "kategorie": "C:\\users\\jjey9\\appdata\\local\\programs\\python\\python313\\python.exe \"c:/users/jjey9/onedrive/dokumente/programmier projekt/recurring-cost-tracker/main.py\"",
+        "betrag": 1.0,
+        "rhythmus": "monatlich",
+        "ablaufdatum": "1",
+        "frist_tage": 1,
+        "notiz": "1"
+    },
+    {
+        "id": 5,
+        "name": "1",
+        "kategorie": "Sonstiges",
+        "betrag": 8.0,
+        "rhythmus": "monatlich",
+        "ablaufdatum": "",
+        "frist_tage": 30,
+        "notiz": ""
     }
 ]

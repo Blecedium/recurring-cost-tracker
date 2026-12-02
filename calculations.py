@@ -5,6 +5,7 @@ Finanzmathematische Logik und Datumsberechnungen
 
 from datetime import date
 import config
+import storage
 import terminal
 
 
@@ -116,6 +117,7 @@ def budget_anpassen():
                 print("Fehler: Das Budget muss grösser als 0 CHF sein.")
             else:
                 config.MAX_BUDGET = neues_budget
+                storage.budget_speichern(config.MAX_BUDGET)
                 print(f"Maximalbudget wurde auf CHF {config.MAX_BUDGET:.2f} gesetzt.")
                 return config.MAX_BUDGET
         except ValueError:

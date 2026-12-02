@@ -4,6 +4,7 @@ Recurring Cost Tracker - Hauptprogramm
 
 
 import calculations
+import config
 import contracts
 import search_filter
 import storage
@@ -18,6 +19,7 @@ def main():
     terminal.zeige_willkommen()
 
     vertraege = storage.daten_laden()
+    config.MAX_BUDGET = storage.budget_laden()
 
     # US-04: Erinnerung vor dem Menu anzeigen
     hat_warnung = calculations.ablauf_erinnerung_pruefen(vertraege)
