@@ -116,5 +116,6 @@ def zeige_tabelle(vertraege):
 
 
 def programm_ende(vertraege):
+    """Gibt eine Nachricht und speichert die Verträge in der Datei."""
     print("Programm wird beendet. Tschüss!")
     storage.daten_speichern(vertraege)

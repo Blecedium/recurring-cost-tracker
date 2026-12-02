@@ -8,11 +8,11 @@ Das Programm hilft dabei, den Überblick über die monatlichen Ausgaben zu behal
 
 ## Hauptfunktionen
 
-* Verträge verwalten: Neue Fixkosten eingeben, anzeigen, ändern und löschen.
+* Verträge verwalten: Neue Fixkosten eingeben mit optionalem Ablaufdatum und Notizfeld, in einer formatierten Tabelle anzeigen, bestehende Einträge bearbeiten und gekündigte Verträge mit Sicherheitsabfrage löschen.
 * Kategorien und Filter: Ausgaben nach Bereichen (wie Wohnen oder Freizeit) filtern.
 * Kosten berechnen: Gesamte Monats- und Jahreskosten automatisch zusammenrechnen.
-* Erinnerung und Budget: Warnung bei ablaufenden Kündigungsfristen und Budgetüberschreitungen.
-* Speichern und Laden: Automatische Speicherung in der Datei vertraege.json.
+* Automatische Warnung beim Programmstart, wenn ein Abo in 7 Tagen abläuft, sowie interaktive Anpassung des Maximalbudgets (Standard: CHF 200.00) mit Warnhinweis ab 90 % Auslastung.
+* Speichern und Laden: Automatische Speicherung aller Verträge in 'vertraege.json' und des persönlichen Maximalbudgets in 'budget.json'.
 
 ---
 
@@ -147,11 +147,12 @@ Die Anwendung erfüllt alle drei zentralen Anforderungen des Moduls:
 2. Datenvalidierung (Input Checking)
     Alle Benutzereingaben werden vor der Verarbeitung geprüft:
     * Menüauswahlen prüfen auf gültige Optionen (if/elif/else)
-    * Numerische Eingaben (Vertrags-IDs, Beträge in CHF, Kündigungsfristen in Tagen) werden mittels 'try/except ValueError' sowie Bereichsprüfungen ('>0' bzw. '>=0') validiert, sodass falsche Eingaben abgefangen werden und das Programm nicht abstürzt.
+    * Numerische Eingaben (Vertrags-IDs, Beträge in CHF, Kündigungsfristen in Tagen, Maximalbudget) werden mittels 'try/except ValueError' sowie Bereichsprüfungen ('>0' bzw. '>=0') validiert, sodass falsche Eingaben abgefangen werden und das Programm nicht abstürzt.
     * Sicherheitsabfragen vor dem Löschen verhindern versehentlichen Datenverlust.
 3. Dateiverarbeitung (Read/Write)
     * Input & Output ('vertraege.json')
-        Beim Programmstart werden gespeicherte Verträge über 'daten_laden()' aus der Datei 'vertraege.json' geladen (existiert die Datei noch nicht oder ist sie leer, wird eine leere Liste '[]' zurückgegeben). Nach Änderungen (Erfassen, Bearbeiten, Löschen) werden die Daten über 'daten_speichern()' dauerhaft in 'vertraege.json' gesichert.
+        Beim Programmstart werden gespeicherte Verträge über 'daten_laden()' aus der Datei 'vertraege.json' geladen (existiert die Datei noch nicht oder ist sie fehlerhaft, wird eine leere Liste '[]' zurückgegeben). Nach Änderungen (Erfassen, Bearbeiten, Löschen) werden die Daten über 'daten_speichern()' dauerhaft in 'vertraege.json' gesichert.
+        Das persönliche Maximalbudget wird beim Start über 'budget_laden()' eingelesen und bei einer Änderung über 'budget_speichern()' dauerhaft gespeichert.
 
 ## Implementierung
 ### Technologie
@@ -163,13 +164,15 @@ Die Anwendung erfüllt alle drei zentralen Anforderungen des Moduls:
 ```text
 recurring-cost-tracker/
 |--- main.py                     # Hauptprogramm, Hauptmenü & Ablaufsteuerung
-|--- config.py                   # Zentrale Konfiguration (Dateipfad & Maximalbudget)
-|--- storage.py                  # Datenhaltung: Laden & Speichern von JSON-Daten
-|--- contracts.py                # Vertragsverwaltung: Erfassen, Übersicht, Bearbeiten & Löschen
-|--- search_filter.py            # Untermenü sowie Filter-, Sortier- & Suchfunktionen
-|--- calculations.py             # Berechnungen: Monatsbeträge, Auswertungen, Budget & Ablaufwarnung
-|--- terminal.py                 # Konsolen-UI: Menüs, Tabellenformatierung, Texte & Hilfsfunktionen
+|--- modules/
+|    |--- config.py              # Zentrale Konfiguration (Dateipfade, Standardbudget & Keys)
+|    |--- storage.py             # Datenhaltung: Laden & Speichern von JSON-Daten
+|    |--- contracts.py           # Vertragsverwaltung: Erfassen, Übersicht, Bearbeiten & Löschen
+|    |--- search_filter.py       # Untermenü sowie Filter-, Sortier- & Suchfunktionen
+|    |--- calculations.py        # Berechnungen: Monatsbeträge, Auswertungen, Budget & Ablaufwarnung
+|    |--- terminal.py            # Konsolen-UI: Menüs, Tabellenformatierung, Texte & Hilfsfunktionen
 |--- vertraege.json              # Aktiver Datenspeicher für alle erfassten Verträge (Input/Output)
+|--- budget.json                 # Gespeichertes Maximalbudget für die Budgetprüfung
 |--- vertraege_beispiele.json    # Beispieldatensatz zum Testen der Funktionen
 |--- FLOW_CHART.md               # Programmablaufplan (Control Flow & Decision Logic)
 |--- README.md                   # Projektdokumentation & User Stories
