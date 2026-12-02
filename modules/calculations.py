@@ -1,19 +1,20 @@
-"""
-Finanzmathematische Logik und Datumsberechnungen
-"""
+"""Finanzmathematische Logik und Datumsberechnungen"""
 
 
 from datetime import date
+<<<<<<< HEAD:calculations.py
 import config
 import storage
 import terminal
+=======
+from modules import config
+from modules import terminal
+>>>>>>> 3694455e36d92657adf8deb14410994d5a9f61de:modules/calculations.py
 
 
 def tage_bis_datum(ablaufdatum_str):
-    """
-    Berechnet die verbleibenden Tage bis zum Ablaufdatum.
-    Liest das Format 'YYYY-MM-DD' ein.
-    """
+    """Berechnet die verbleibenden Tage bis zum Ablaufdatum.
+    Liest das Format 'YYYY-MM-DD' ein."""
     try:
         teile = ablaufdatum_str.split("-")
         jahr = int(teile[0])
@@ -28,20 +29,18 @@ def tage_bis_datum(ablaufdatum_str):
 
 
 def ablauf_erinnerung_pruefen(vertraege):
-    """
-    Liegt das Ablaufdatum eines Abos in 7 oder weniger Tagen in der Zukunft,
-    wird direkt beim Start der Anwendung vor dem Hauptmenü eine Warnmeldung ausgegeben.
-    """
+    """Liegt das Ablaufdatum eines Abos in 7 oder weniger Tagen in der Zukunft,
+    wird direkt beim Start der Anwendung vor dem Hauptmenü eine Warnmeldung ausgegeben."""
     warnungen_vorhanden = False
     for vertrag in vertraege:
-        if "ablaufdatum" not in vertrag or not vertrag["ablaufdatum"]:
+        if config.KEY_ABLAUFDATUM not in vertrag or not vertrag[config.KEY_ABLAUFDATUM]:
             continue
 
-        verbleibende_tage = tage_bis_datum(vertrag["ablaufdatum"])
+        verbleibende_tage = tage_bis_datum(vertrag[config.KEY_ABLAUFDATUM])
 
         # liegt in 7 oder weniger Tagen in der Zukunft (0 bis 7 Tage)
         if 0 <= verbleibende_tage <= 7:
-            print(f"Warnung: Das Abonnement '{vertrag['name']}' läuft in {verbleibende_tage} Tagen ab am {vertrag['ablaufdatum']}!")
+            print(f"Warnung: Das Abonnement '{vertrag[config.KEY_NAME]}' läuft in {verbleibende_tage} Tagen ab am {vertrag[config.KEY_ABLAUFDATUM]}!")
             warnungen_vorhanden = True
     if warnungen_vorhanden:
         print("=" * 35)
@@ -49,9 +48,7 @@ def ablauf_erinnerung_pruefen(vertraege):
 
 
 def monatsbetrag_berechnen(betrag, rhythmus):
-    """
-    US-05: Rechnet nicht-monatliche Verträge auf Monatsbetrag um.
-    """
+    """US-05: Rechnet nicht-monatliche Verträge auf Monatsbetrag um."""
     rhythmus_bereinigt = rhythmus.strip().lower()
     if rhythmus_bereinigt == "jährlich" or rhythmus_bereinigt == "jaerlich":
         return betrag / 12.0
@@ -74,7 +71,7 @@ def monatsueberblick_anzeigen(vertraege):
     # Alle eindeutigen Kategorien sammeln
     kategorien = set()
     for vertrag in vertraege:
-        kategorien.add(vertrag["kategorie"])
+        kategorien.add(vertrag[config.KEY_KATEGORIE])
 
     gesamttotal = 0.0
     terminal.zeige_titel("Finanzieller Monatsüberblick")
@@ -84,10 +81,11 @@ def monatsueberblick_anzeigen(vertraege):
         zwischensumme = 0.0
 
         for vertrag in vertraege:
-            if vertrag["kategorie"] == kat:
-                monatlicher_anteil = monatsbetrag_berechnen(vertrag["betrag"], vertrag["rhythmus"])
+            if vertrag[config.KEY_KATEGORIE] == kat:
+                monatlicher_anteil = monatsbetrag_berechnen(vertrag[config.KEY_BETRAG], vertrag[config.KEY_RHYTHMUS])
                 zwischensumme += monatlicher_anteil
-                print(f"  - {vertrag['name']}: CHF {monatlicher_anteil:.2f}/Mt. ({vertrag['betrag']:.2f} {vertrag['rhythmus']})")
+                print(f"  - {vertrag[config.KEY_NAME]}: CHF {monatlicher_anteil:.2f}/Mt. "
+                      f"({vertrag[config.KEY_BETRAG]:.2f} {vertrag[config.KEY_RHYTHMUS]})")
 
         print(f"--> Zwischensumme {kat}: CHF {zwischensumme:.2f}")
         gesamttotal += zwischensumme
@@ -98,11 +96,10 @@ def monatsueberblick_anzeigen(vertraege):
 
     return gesamttotal
 
+
 def budget_anpassen():
-    """
-    Fragt das gewünschte Maximalbudget beim Benutzer im Terminal ab.
-    Drückt der Benutzer nur [Enter] wird "Aktuelles Maximalbudget" genutzt.
-    """
+    """Fragt das gewünschte Maximalbudget beim Benutzer im Terminal ab.
+    Drückt der Benutzer nur [Enter] wird "Aktuelles Maximalbudget" genutzt."""
     print(f"Aktuelles Maximalbudget: CHF {config.MAX_BUDGET:.2f}")
 
     while True:
@@ -123,10 +120,9 @@ def budget_anpassen():
         except ValueError:
             print("Ungültige Eingabe! Bitte eine Zahl eingeben (z. B. 250.00).")
 
+
 def budget_pruefen(vertraege, max_budget):
-    """
-    US-06: Warnung bei >= 90 % Auslastung des Monatsbudgets.
-    """
+    """US-06: Warnung bei >= 90 % Auslastung des Monatsbudgets."""
     if max_budget <= 0:
         return
 
@@ -134,7 +130,7 @@ def budget_pruefen(vertraege, max_budget):
 
     for vertrag in vertraege:
         monatliche_gesamtkosten += monatsbetrag_berechnen(
-            vertrag["betrag"], vertrag["rhythmus"]
+            vertrag[config.KEY_BETRAG], vertrag[config.KEY_RHYTHMUS]
         )
 
     grenzwert = max_budget * 0.90
@@ -144,11 +140,9 @@ def budget_pruefen(vertraege, max_budget):
 
 
 def monatsauswertung_anzeigen(vertraege):
-    """
-    Kombinierte Funktion
-    Monats- und Budgetauswertung
-    """
-    terminal.clear_screen()
+    """Kombinierte Funktion
+    Monats- und Budgetauswertung"""
+    terminal.bildschirm_leeren()
     budget_anpassen()
     print()
     monatsueberblick_anzeigen(vertraege)

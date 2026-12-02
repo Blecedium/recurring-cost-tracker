@@ -1,11 +1,11 @@
-"""
-Hilfsfunktionen für die Benutzeroberfläche und Textausgaben
-"""
+"""Hilfsfunktionen für die Benutzeroberfläche und Textausgaben"""
 
 
 import os
 import subprocess
 import time
+from modules import storage
+from modules import config
 
 
 # Wiederkehrende Text-Variablen
@@ -15,22 +15,19 @@ MSG_ZURUECK_MENU = "\nDrücke [Enter], um zurückzukehren..."
 MSG_POSITIVE_ZAHL = "\nBitte eine gültige Zahl grösser als 0 eingeben."
 MSG_MENU_ZAHLEN_UNGUELTIG = "\nUngültige Eingabe. Bitte eine Zahl (0-5) eingeben."
 MSG_SUBMENU_ZAHLEN_UNGUELTIG = "\nUngültige Eingabe. Bitte eine Zahl (0-5) eingeben."
+MSG_DATUM_UNGUELTIG = "\nUngültiges Formatt! Bitte YYYY-MM-DD eingeben (z.B. 2026-12-13)."
 
 
-def clear_screen():
-    """
-    Funktion um das Terminal zu leeren
-    """
+def bildschirm_leeren():
+    """Funktion um das Terminal zu leeren"""
     command = "cls" if os.name == "nt" else "clear"
     subprocess.run(command, shell=True)
     print("\n")
 
 
-def show_menu():
-    """
-    Gibt das Menu in der Konsole aus
-    """
-    clear_screen()
+def zeige_menu():
+    """Gibt das Menu in der Konsole aus"""
+    bildschirm_leeren()
     print("=" * 35)
     print("   RECURRING COST TRACKER")
     print("=" * 35)
@@ -43,11 +40,9 @@ def show_menu():
     print("=" * 35)
 
 
-def show_submenu():
-    """
-    Gibt das Untermenü für die Anzeigen Funktionen aus
-    """
-    clear_screen()
+def zeige_untermenu():
+    """Gibt das Untermenü für die Anzeigen Funktionen aus"""
+    bildschirm_leeren()
     print("=" * 35)
     print("  VERTRÄGE ANZEIGEN UND AUSWERTEN")
     print("=" * 35)
@@ -60,48 +55,45 @@ def show_submenu():
     print("=" * 35)
 
 
-def wait_2s():
-    """
-    Lässt das Terminal 2 Sek. warten
-    """
+def warte_2s():
+    """Lässt das Terminal 2 Sek. warten"""
     time.sleep(2)
 
 
-def wait_4s():
-    """
-    Lässt das Terminal 4 Sek. warten
-    """
+def warte_4s():
+    """Lässt das Terminal 4 Sek. warten"""
     time.sleep(4)
 
 
 def pause_enter():
-    """
-    Pausiert bis Enter grdrückt wird
-    """
+    """Pausiert bis Enter grdrückt wird"""
     input(MSG_ZURUECK_MENU)
 
 
 def zeige_titel(titel):
-    """
-    Gibt die Überschrift des Abschnittes aus
-    """
+    """Gibt die Überschrift des Abschnittes aus"""
     print(f"\n--- {titel.upper()} ---")
 
 
 def zeige_willkommen():
-    """
-    Willkommens Nachricht
-    """
+    """Willkommens Nachricht"""
     print("=" * 55)
     print("WILLKOMMEN BEIM RECURRING COST TRACKER")
     print("Verwalte deine laufenden Fixkosten, behalte dein Budget")
     print("=" * 55 + "\n")
 
 
+def menu_auswahl_abfrage(max_option):
+    """Fragt die Menuabwahl ab und wandelt diese in eine Zahl um."""
+    eingabe = input(f"Bitte wähle eine Ansicht (0-{max_option}): ").strip()
+    try:
+        return int(eingabe)
+    except ValueError:
+        return -1
+
+
 def zeige_tabelle(vertraege):
-    """
-    Gibt eine formatierte Tabelle der Verträge aus inkl. Details
-    """
+    """Gibt eine formatierte Tabelle der Verträge aus inkl. Details"""
     print(
         f"{'ID':<4} | {'Name':<15} | {'Kategorie':<12} | {'Betrag':<11} |"
         f" {'Rhythmus':<10} | {'Ablauf':<10} | {'Frist':<9} | {'Notiz'}"
@@ -110,14 +102,19 @@ def zeige_tabelle(vertraege):
 
     for vertrag in vertraege:
         # Wenn kein Ablaufdatum existiert dann "-"
-        ablauf = (vertrag["ablaufdatum"] if vertrag.get("ablaufdatum") else "-")
+        ablauf = (vertrag[config.KEY_ABLAUFDATUM] if vertrag.get(config.KEY_ABLAUFDATUM) else "-")
 
         # Rythmus Standard = monatlich
-        rhythmus = vertrag.get("rhythmus", "monatlich")
+        rhythmus = vertrag.get(config.KEY_RHYTHMUS, "monatlich")
 
         print(
-            f"{vertrag['id']:<4} | {vertrag['name']:<15} |"
-            f" {vertrag['kategorie']:<12} | {vertrag['betrag']:<7.2f} CHF |"
-            f" {rhythmus:<10} | {ablauf:<10} | {vertrag['frist_tage']:<4} Tage |"
-            f" {vertrag['notiz']}")
+            f"{vertrag[config.KEY_ID]:<4} | {vertrag[config.KEY_NAME]:<15} |"
+            f" {vertrag[config.KEY_KATEGORIE]:<12} | {vertrag[config.KEY_BETRAG]:<7.2f} CHF |"
+            f" {rhythmus:<10} | {ablauf:<10} | {vertrag[config.KEY_FRIST]:<4} Tage |"
+            f" {vertrag[config.KEY_NOTIZ]}")
     print("=" * 102)
+
+
+def programm_ende(vertraege):
+    print("Programm wird beendet. Tschüss!")
+    storage.daten_speichern(vertraege)
