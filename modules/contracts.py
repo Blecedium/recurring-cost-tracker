@@ -1,7 +1,6 @@
 """Vertragsverwaltung und -bearbeitung"""
 
 
-from datetime import date
 from modules import terminal
 from modules import storage
 from modules import config
@@ -124,7 +123,7 @@ def fortlaufende_id_erstellen(vertraege):
 def vertrag_suchen_id(vertraege):
     """Fragt nach der ID des Vertrags und gibt diesen zurück oder None"""
     try:
-            ziel_id = int(input("Gib die ID des Vertrags ein: "))
+        ziel_id = int(input("Gib die ID des Vertrags ein: "))
     except ValueError:
         print(terminal.MSG_UNGUELTIGE_EINGABE)
         terminal.warte_2s()

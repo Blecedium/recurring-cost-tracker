@@ -17,8 +17,9 @@ def vertragnamen_erfassen():
 
 def kategorie_erfassen():
     """Erfasst eine neue Kategorie für einen Vertrag"""
-    kategorie = input("Kategorie (z.B. Streaming, Krankenkasse) "
-    "[Standard: Sonstiges]: ").strip().capitalize()
+    kategorie = input(
+        "Kategorie (z.B. Streaming, Krankenkasse) [Standard: Sonstiges]: "
+        ).strip().capitalize()
     if not kategorie:
         kategorie = "Sonstiges"
     return kategorie
@@ -88,7 +89,7 @@ def kuendigungsfrist_erfassen():
                 frist_tage = 30
                 break
             frist_tage = int(frist_eingabe)
-            if frist_tage <0:
+            if frist_tage < 0:
                 print(terminal.MSG_POSITIVE_ZAHL)
             else:
                 break
