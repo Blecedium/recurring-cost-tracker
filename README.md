@@ -35,7 +35,7 @@ Als Nutzer möchte ich neue Fixkosten (wie Netflix, Miete oder mein Handyabo) mi
 
 Akzeptanzkriterien
 * Nach vollständiger Eingabe von Name (z. B. "Netflix"), Betrag (z. B. 19.90), Zahlungsrhythmus ("monatlich") und Kündigungsfrist in Tagen (z. B. 30) wird der Vertrag gespeichert und die Meldung "Vertrag erfolgreich erfasst." angezeigt.
-* Wird beim Betrag Text (z. B. "zwanzig") oder ein Wert <= 0 eingegeben, wird die Meldung "Ungültiger Betrag! Bitte positive Zahl eingeben." angezeigt und wiederholt die Abfrage.
+* Wird beim Betrag Text (z. B. "zwanzig") oder ein Wert <= 0 eingegeben, wird die Meldung "Bitte eine gültige Zahl grösser als 0 eingeben." angezeigt und wiederholt die Abfrage.
 
 ---
 
@@ -159,6 +159,12 @@ Die Anwendung erfüllt alle drei zentralen Anforderungen des Moduls:
 * Python 3.13
 * Entwicklungsumgebung: VS Code / GitHub Codespaces/Terminal
 
+### Anwendung starten
+1. Repository klonen: `git clone https://github.com/Blecedium/recurring-cost-tracker`
+2. Im Projektverzeichnis ausführen:
+    ```bash 
+    python main.py
+
 ### Repository-Struktur
 
 ```text
@@ -169,6 +175,7 @@ recurring-cost-tracker/
 |    |--- config.py               # Zentrale Konfiguration (Dateipfade, Standardbudget & Keys)
 |    |--- storage.py              # Datenhaltung: Laden & Speichern von JSON-Daten
 |    |--- contracts.py            # Vertragsverwaltung: Erfassen, Übersicht, Bearbeiten & Löschen
+|    |--- contract-input.py       # Terminal-Eingabe & Validierung
 |    |--- search_filter.py        # Untermenü sowie Filter-, Sortier- & Suchfunktionen
 |    |--- calculations.py         # Berechnungen: Monatsbeträge, Auswertungen, Budget & Ablaufwarnung
 |    |--- terminal.py             # Konsolen-UI: Menüs, Tabellenformatierung, Texte & Hilfsfunktionen
