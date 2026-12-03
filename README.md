@@ -163,20 +163,21 @@ Die Anwendung erfüllt alle drei zentralen Anforderungen des Moduls:
 
 ```text
 recurring-cost-tracker/
-|--- main.py                     # Hauptprogramm, Hauptmenü & Ablaufsteuerung
+|--- main.py                      # Hauptprogramm, Hauptmenü & Ablaufsteuerung
 |--- modules/
-|    |--- config.py              # Zentrale Konfiguration (Dateipfade, Standardbudget & Keys)
-|    |--- storage.py             # Datenhaltung: Laden & Speichern von JSON-Daten
-|    |--- contracts.py           # Vertragsverwaltung: Erfassen, Übersicht, Bearbeiten & Löschen
-|    |--- search_filter.py       # Untermenü sowie Filter-, Sortier- & Suchfunktionen
-|    |--- calculations.py        # Berechnungen: Monatsbeträge, Auswertungen, Budget & Ablaufwarnung
-|    |--- terminal.py            # Konsolen-UI: Menüs, Tabellenformatierung, Texte & Hilfsfunktionen
-|---test_files/
-|    |---vertraege.json          # Aktiver Datenspeicher für alle erfassten Verträge (Input/Output)
-|--- budget.json                 # Gespeichertes Maximalbudget für die Budgetprüfung
-|--- vertraege_beispiele.json    # Beispieldatensatz zum Testen der Funktionen
-|--- FLOW_CHART.md               # Programmablaufplan (Control Flow & Decision Logic)
-|--- README.md                   # Projektdokumentation & User Stories
+|    |--- __init__.py             # Markiert den Ordner als Python-Package
+|    |--- config.py               # Zentrale Konfiguration (Dateipfade, Standardbudget & Keys)
+|    |--- storage.py              # Datenhaltung: Laden & Speichern von JSON-Daten
+|    |--- contracts.py            # Vertragsverwaltung: Erfassen, Übersicht, Bearbeiten & Löschen
+|    |--- search_filter.py        # Untermenü sowie Filter-, Sortier- & Suchfunktionen
+|    |--- calculations.py         # Berechnungen: Monatsbeträge, Auswertungen, Budget & Ablaufwarnung
+|    |--- terminal.py             # Konsolen-UI: Menüs, Tabellenformatierung, Texte & Hilfsfunktionen
+|--- test_files/
+|    |--- vertraege_beispiele.json # Beispieldatensatz zum Testen der Funktionen
+|--- vertraege.json               # Aktiver Datenspeicher für alle erfassten Verträge (Input/Output)
+|--- budget.json                  # Gespeichertes Maximalbudget für die Budgetprüfung
+|--- FLOW_CHART.md                # Programmablaufplan (Control Flow & Decision Logic)
+|--- README.md                    # Projektdokumentation & User Stories
 ```
 
 ## Team & Aufteilung
