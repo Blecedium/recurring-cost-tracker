@@ -1,4 +1,4 @@
-"""Exprotfunktionen für die Verträge"""
+"""Exportfunktionen für die Verträge"""
 
 from modules import config
 from modules import terminal
