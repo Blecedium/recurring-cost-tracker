@@ -28,7 +28,6 @@ Dieses Dokument beschreibt den Kontrollfluss (Control Flow) und die Entscheidung
  │      │      3: Vertrag bearbeiten (US-03, US-12)
  │      │      4: Vertrag löschen (US-09)
  │      │      5: Monatskosten und Budget prüfen (US-05, US-06)
- │      │      6: PDF-Bericht exportieren (US-11)
  │      │      0: Programm beenden
  │      │  • Abfrage: choice = input("Bitte wähle eine Option (0-5): ")
  │      │
@@ -76,7 +75,7 @@ Dieses Dokument beschreibt den Kontrollfluss (Control Flow) und die Entscheidung
 ## Erläuterung der Programmsteuerung
 
 1. **Kontrollfluss (Control Flow):**  
-   Das Programm wird über eine zentrale `while`-Schleife gesteuert. Dadurch bleibt das Menü nach jeder Aktion aktiv und wiederholt sich so lange, bis der Nutzer bewusst `0` eingibt.
+   Das Programm wird über eine zentrale `while True`-Schleife in `main.py` gesteuert. Dadurch bleibt das Hauptmenü nach jeder Aktion aktiv und wiederholt sich so lange, bis der Nutzer bewusst `0` eingibt und die Schleife mit `break` beendet wird. Für die verschiedenen Ansichts-, Filter- und Suchfunktionen (Option `2`) existiert eine zweite `while True`-Schleife als Untermenü in `search_filter.py`.
 
 2. **Entscheidungslogik (Decision Logic):**  
    Die Auswertung der Menüauswahl erfolgt über eine strukturierte `if - elif - else`-Verzweigung. Jede Option ruft die zugehörige Programmfunktion auf. Bei falschen Eingaben fängt der `else`-Zweig den Fehler ab und verhindert einen Programmabsturz.

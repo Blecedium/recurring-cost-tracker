@@ -171,7 +171,8 @@ recurring-cost-tracker/
 |    |--- search_filter.py       # Untermenü sowie Filter-, Sortier- & Suchfunktionen
 |    |--- calculations.py        # Berechnungen: Monatsbeträge, Auswertungen, Budget & Ablaufwarnung
 |    |--- terminal.py            # Konsolen-UI: Menüs, Tabellenformatierung, Texte & Hilfsfunktionen
-|--- vertraege.json              # Aktiver Datenspeicher für alle erfassten Verträge (Input/Output)
+|---test_files/
+|    |---vertraege.json          # Aktiver Datenspeicher für alle erfassten Verträge (Input/Output)
 |--- budget.json                 # Gespeichertes Maximalbudget für die Budgetprüfung
 |--- vertraege_beispiele.json    # Beispieldatensatz zum Testen der Funktionen
 |--- FLOW_CHART.md               # Programmablaufplan (Control Flow & Decision Logic)
@@ -187,4 +188,10 @@ Babith Sinnathurai | US-04, US-05 & US-06: Ablauf-Erinnerung beim Start, Monats�
 Thilaxan Balachandran | US-07, US-08 & US-09: Nach Kategorie filtern, kurze Kündigungsfristen (<= 30 Tage) anzeigen & Vertrag löschen sowie Projektdokumentation (README.md)
 Vithuschan Jeyatharan | US-10 & US-11: Nach Kosten sortieren & schnelle Textsuche
 
+## Hilfsmittel & Quellen
+
+Dieses Projekt basiert auf den Inhalten und Beispielen des Moduls **Grundlagen Programmieren** an der FHNW. Bei der Fehlersuche (Debugging), bei Code-Erklärungen und bei der Strukturierung der Dokumentation wurde ergänzend KI-Unterstützung genutzt.
+
 ## Lizenz
+
+Dieses Projekt wurde ausschliesslich zu Ausbildungszwecken im Rahmen des Moduls **Grundlagen Programmieren** an der Fachhochschule Nordwestschweiz (FHNW) erstellt.

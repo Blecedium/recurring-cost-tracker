@@ -105,7 +105,7 @@ def vertrag_loeschen(vertraege):
     if bestaetigung == "j":
         vertraege.remove(ziel)
         storage.daten_speichern(vertraege)
-        print("Vertag erfolgreich gelöscht.")
+        print("Vertrag erfolgreich gelöscht.")
         terminal.warte_2s()
     else:
         print("Löschen abgebrochen.")
@@ -204,7 +204,7 @@ def kuendigungsfrist_erfassen():
 
 def notitz_erfassen():
     """Erfasst eine neue Notitz für einen Vertrag"""
-    notiz = input("Kurze Notitz (z.B. Kundennummer) [optional]: ").strip()
+    notiz = input("Kurze Notiz (z.B. Kundennummer) [optional]: ").strip()
     return notiz
 
 
