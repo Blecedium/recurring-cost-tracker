@@ -24,18 +24,26 @@ def tage_bis_datum(ablaufdatum_str):
 
 
 def ablauf_erinnerung_pruefen(vertraege):
-    """Liegt das Ablaufdatum eines Abos in 7 oder weniger Tagen in der Zukunft,
-    wird direkt beim Start der Anwendung vor dem Hauptmenü eine Warnmeldung ausgegeben."""
+    """Liegt das Ablaufdatum eines Abos in 7 oder weniger Tagen 
+    in der Zukunft, wird direkt beim Start der Anwendung vor 
+    dem Hauptmenü eine Warnmeldung ausgegeben."""
     warnungen_vorhanden = False
     for vertrag in vertraege:
-        if config.KEY_ABLAUFDATUM not in vertrag or not vertrag[config.KEY_ABLAUFDATUM]:
+        if (
+            config.KEY_ABLAUFDATUM not in vertrag 
+            or not vertrag[config.KEY_ABLAUFDATUM]
+            ):
             continue
 
         verbleibende_tage = tage_bis_datum(vertrag[config.KEY_ABLAUFDATUM])
 
         # liegt in 7 oder weniger Tagen in der Zukunft (0 bis 7 Tage)
         if 0 <= verbleibende_tage <= 7:
-            print(f"Warnung: Das Abonnement '{vertrag[config.KEY_NAME]}' läuft in {verbleibende_tage} Tagen ab am {vertrag[config.KEY_ABLAUFDATUM]}!")
+            print(
+                f"Warnung: Das Abonnement '{vertrag[config.KEY_NAME]}' läuft "
+                f"in {verbleibende_tage} Tagen ab "
+                f"am {vertrag[config.KEY_ABLAUFDATUM]}!"
+                )
             warnungen_vorhanden = True
     if warnungen_vorhanden:
         print("=" * 35)
@@ -77,10 +85,15 @@ def monatsueberblick_anzeigen(vertraege):
 
         for vertrag in vertraege:
             if vertrag[config.KEY_KATEGORIE] == kat:
-                monatlicher_anteil = monatsbetrag_berechnen(vertrag[config.KEY_BETRAG], vertrag[config.KEY_RHYTHMUS])
+                monatlicher_anteil = monatsbetrag_berechnen(
+                    vertrag[config.KEY_BETRAG], vertrag[config.KEY_RHYTHMUS])
                 zwischensumme += monatlicher_anteil
-                print(f"  - {vertrag[config.KEY_NAME]}: CHF {monatlicher_anteil:.2f}/Mt. "
-                      f"({vertrag[config.KEY_BETRAG]:.2f} {vertrag[config.KEY_RHYTHMUS]})")
+                print(
+                    f"  - {vertrag[config.KEY_NAME]}: CHF "
+                    f"{monatlicher_anteil:.2f}/Mt. "
+                    f"({vertrag[config.KEY_BETRAG]:.2f} "
+                    f"{vertrag[config.KEY_RHYTHMUS]})"
+                    )
 
         print(f"--> Zwischensumme {kat}: CHF {zwischensumme:.2f}")
         gesamttotal += zwischensumme
@@ -98,7 +111,10 @@ def budget_anpassen():
     print(f"Aktuelles Maximalbudget: CHF {config.MAX_BUDGET:.2f}")
 
     while True:
-        eingabe = input("Neues Maximalbudget in CHF eingeben (oder [Enter] zum Beibehalten): ").strip()
+        eingabe = input(
+            "Neues Maximalbudget in CHF eingeben "
+            "(oder [Enter] zum Beibehalten): "
+            ).strip()
 
         if eingabe == "":
             return config.MAX_BUDGET
@@ -110,10 +126,15 @@ def budget_anpassen():
             else:
                 config.MAX_BUDGET = neues_budget
                 storage.budget_speichern(config.MAX_BUDGET)
-                print(f"Maximalbudget wurde auf CHF {config.MAX_BUDGET:.2f} gesetzt.")
+                print(
+                    f"Maximalbudget wurde auf CHF "
+                    f"{config.MAX_BUDGET:.2f} gesetzt."
+                    )
                 return config.MAX_BUDGET
         except ValueError:
-            print("Ungültige Eingabe! Bitte eine Zahl eingeben (z. B. 250.00).")
+            print(
+                "Ungültige Eingabe! Bitte eine Zahl eingeben (z. B. 250.00)."
+                )
 
 
 def budget_pruefen(vertraege, max_budget):
@@ -131,7 +152,9 @@ def budget_pruefen(vertraege, max_budget):
     grenzwert = max_budget * 0.90
 
     if monatliche_gesamtkosten >= grenzwert:
-        print("Achtung: Nur noch weniger als 10 % des Monatsbudgets verfügbar!")
+        print(
+            "Achtung: Nur noch weniger als 10 % des Monatsbudgets verfügbar!"
+            )
 
 
 def monatsauswertung_anzeigen(vertraege):

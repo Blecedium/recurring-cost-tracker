@@ -12,7 +12,7 @@ def vertrag_erfassen(vertraege):
     terminal.bildschirm_leeren()
     terminal.zeige_titel("Neuen Vertrag erfassen")
 
-    neue_id = fortlaufende_ID_erstellen(vertraege)
+    neue_id = fortlaufende_id_erstellen(vertraege)
     name = vertragnamen_erfassen()
     kategorie = kategorie_erfassen()
     betrag = betrag_erfassen() 
@@ -72,7 +72,8 @@ def vertrag_bearbeiten(vertraege):
     if not ziel:
         return
     
-    print(f"\nBearbeite Vertrag '{ziel[config.KEY_NAME]}'. [Enter = alten Wert behalten]\n")
+    print(f"\nBearbeite Vertrag '{ziel[config.KEY_NAME]}'. "
+          f"[Enter = alten Wert behalten]\n")
 
     vertragsdaten_aktualisieren(ziel)
 
@@ -100,7 +101,8 @@ def vertrag_loeschen(vertraege):
     if not ziel:
         return
 
-    bestaetigung = (input(f"Möchtest du '{ziel[config.KEY_NAME]}' wirklich löschen? (j/n): ").strip().lower())
+    bestaetigung = (input(f"Möchtest du '{ziel[config.KEY_NAME]}' "
+                          f"wirklich löschen? (j/n): ").strip().lower())
 
     if bestaetigung == "j":
         vertraege.remove(ziel)
@@ -112,7 +114,7 @@ def vertrag_loeschen(vertraege):
         terminal.warte_2s()
 
 
-def fortlaufende_ID_erstellen(vertraege):
+def fortlaufende_id_erstellen(vertraege):
     """Erstellt eine Fortlaufende ID für den Vertrag"""
     neue_id = max([v[config.KEY_ID] for v in vertraege], default=0) + 1
     return neue_id
@@ -129,7 +131,8 @@ def vertragnamen_erfassen():
 
 def kategorie_erfassen():
     """Erfasst eine neue Kategorie für einen Vertrag"""
-    kategorie = input("Kategorie (z.B. Streaming, Krankenkasse) [Standard: Sonstiges]: ").strip().capitalize()
+    kategorie = input("Kategorie (z.B. Streaming, Krankenkasse) "
+    "[Standard: Sonstiges]: ").strip().capitalize()
     if not kategorie:
         kategorie = "Sonstiges"
     return kategorie
@@ -152,7 +155,9 @@ def betrag_erfassen():
 
 def zahlungsrhythmus_erfassen():
     """Erfasst einen neuen Zahlungsrhythmus für """
-    rhythmus_eingabe = input("Zahlungsrhythmus ([m]onatlich / [j]ährlich) [Standard: m]: ").strip().lower()
+    rhythmus_eingabe = input(
+        "Zahlungsrhythmus ([m]onatlich / [j]ährlich) [Standard: m]: "
+        ).strip().lower()
     if rhythmus_eingabe in ["j", "jährlich", "jaehrlich"]:
         rhythmus = "jährlich"
     else:
@@ -163,7 +168,9 @@ def zahlungsrhythmus_erfassen():
 def ablaufdatum_erfassen():
     """Erfasst ein neues Ablaufdatum für einen Vertrag"""
     while True:
-        ablaufdatum = input("Ablaufdatum (YYYY-MM-DD, z.B. 2026-12-13) [optional]: ").strip()
+        ablaufdatum = input(
+            "Ablaufdatum (YYYY-MM-DD, z.B. 2026-12-13) [optional]: "
+            ).strip()
         if not ablaufdatum:
             break
 
@@ -188,7 +195,9 @@ def kuendigungsfrist_erfassen():
     """Erfasst eine neue Kündigungsfrist für einen Vertrag"""
     while True:
         try:
-            frist_eingabe = input("Kündigungsfrist in Tagen (z.B. 60) [Standard: 30]: ").strip()
+            frist_eingabe = input(
+                "Kündigungsfrist in Tagen (z.B. 60) [Standard: 30]: "
+                ).strip()
             if not frist_eingabe:
                 frist_tage = 30
                 break
@@ -228,20 +237,24 @@ def vertrag_suchen_id(vertraege):
 
 
 def vertragsdaten_aktualisieren(ziel):
-    """Fragt, ob die aktuellen Angaben im bestehden Vertrag angepasst werden sollten
-    und druch was diese ersetzt werden sollten."""
+    """Fragt, ob die aktuellen Angaben im bestehden Vertrag 
+    angepasst werden sollten und durch was diese ersetzt werden sollten."""
     eingabe = input(f"Name [{ziel[config.KEY_NAME]}]: ").strip()
     if eingabe:
         ziel[config.KEY_NAME] = eingabe
 
     # Kategorie
-    eingabe = input(f"Kategorie [{ziel[config.KEY_KATEGORIE]}]: ").strip().capitalize()
+    eingabe = input(
+        f"Kategorie [{ziel[config.KEY_KATEGORIE]}]: "
+        ).strip().capitalize()
     if eingabe:
         ziel[config.KEY_KATEGORIE] = eingabe
 
     # Betrag
     while True:
-        eingabe = input(f"Betrag in CHF [{ziel[config.KEY_BETRAG]:.2f}]: ").strip()
+        eingabe = input(
+            f"Betrag in CHF [{ziel[config.KEY_BETRAG]:.2f}]: "
+            ).strip()
         if not eingabe:
             break
         try:
@@ -255,7 +268,9 @@ def vertragsdaten_aktualisieren(ziel):
             print(terminal.MSG_POSITIVE_ZAHL)
 
     # Zahlungsrythmus (monatlich / jährlich)
-    eingabe = input(f"Zahlungsrythmus (j/m) [{ziel[config.KEY_RHYTHMUS]}]: ").strip().lower()
+    eingabe = input(
+        f"Zahlungsrythmus (j/m) [{ziel[config.KEY_RHYTHMUS]}]: "
+        ).strip().lower()
     if eingabe in ["j", "jährlich", "jaehrlich"]:
         ziel[config.KEY_RHYTHMUS] = "jährlich"
     elif eingabe in ["m", "monatlich"]:
@@ -263,7 +278,9 @@ def vertragsdaten_aktualisieren(ziel):
 
     # Ablaufdatum
     while True:
-        eingabe = input(f"Ablaufdatum [{ziel[config.KEY_ABLAUFDATUM]}]: ").strip()
+        eingabe = input(
+            f"Ablaufdatum [{ziel[config.KEY_ABLAUFDATUM]}]: "
+            ).strip()
         if not eingabe:
             break
 
@@ -286,7 +303,9 @@ def vertragsdaten_aktualisieren(ziel):
 
     # Kündigungsfrist
     while True:
-        eingabe = input(f"Kündigungsfrist in Tagen [{ziel[config.KEY_FRIST]}]: ").strip()
+        eingabe = input(
+            f"Kündigungsfrist in Tagen [{ziel[config.KEY_FRIST]}]: "
+            ).strip()
         if not eingabe:
             break
         try:

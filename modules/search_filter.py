@@ -52,14 +52,18 @@ def kategorie_auswaehlen(vertraege):
         zaehler += 1
 
     # Benutzereingabe & Umrechnung auf Listen-Index 
-    eingabe = input(f"Bitte wähle eine Kategorie (1-{len(kategorien)}): ").strip()
+    eingabe = input(f"Bitte wähle eine Kategorie "
+                    f"(1-{len(kategorien)}): ").strip()
     try:
         index = int(eingabe) - 1
         if index < 0:
             raise IndexError
         return kategorien[index]
     except (ValueError, IndexError):
-        print("Ungültige Auswahl! Bitte eine gültige Zahl aus der Liste eintragen.")
+        print(
+            "Ungültige Auswahl! Bitte eine gültige Zahl "
+            "aus der Liste eintragen."
+            )
         terminal.warte_2s()
         return None
 
@@ -89,7 +93,8 @@ def kurze_fristen_anzeigen(vertraege):
     
 
 def kosten_sortieren(vertraege):
-    """"Sortiert die vorhandenen Verträge nach den Monatskosten (teuerste zu oberst)"""
+    """"Sortiert die vorhandenen Verträge 
+    nach den Monatskosten (teuerste zu oberst)"""
     terminal.bildschirm_leeren()
     terminal.zeige_titel("VERTRÄGE NACH KOSTEN SORTIERT (TEUERSTE ZUERST)")
 
@@ -102,11 +107,20 @@ def kosten_sortieren(vertraege):
     sortierte_vertraege = vertraege_sortieren_kosten(vertraege)
 
     # Tabellenkopf mit f-Strings formatieren (< linksbündig)
-    print(f"{'ID':<4} | {'Name':<15} | {'Kategorie':<12} | {'Monatsbetrag':<14} | {'Notiz'}")
+    print(
+        f"{'ID':<4} | {'Name':<15} | {'Kategorie':<12} | "
+        f"{'Monatsbetrag':<14} | {'Notiz'}"
+        )
     print("=" * 70)
     for v in sortierte_vertraege:
-        monats_chf = calculations.monatsbetrag_berechnen(v[config.KEY_BETRAG], v[config.KEY_RHYTHMUS])
-        print(f"{v[config.KEY_ID]:<4} | {v[config.KEY_NAME]:<15} | {v[config.KEY_KATEGORIE]:<12} | {monats_chf:<10.2f} CHF | {v[config.KEY_NOTIZ]}")
+        monats_chf = calculations.monatsbetrag_berechnen(
+            v[config.KEY_BETRAG], v[config.KEY_RHYTHMUS]
+            )
+        print(
+            f"{v[config.KEY_ID]:<4} | {v[config.KEY_NAME]:<15} | "
+            f"{v[config.KEY_KATEGORIE]:<12} | {monats_chf:<10.2f} CHF | "
+            f"{v[config.KEY_NOTIZ]}"
+            )
     print("=" * 70)
 
     # Pause via Input(), bis der Nutzer Enter drückt
@@ -115,7 +129,8 @@ def kosten_sortieren(vertraege):
 
 def vertraege_sortieren_kosten(vertraege):
     """Alias vs Copy: Mit slicing [:] eine echte Kopie anlegen,
-    damit die Originale-Reihenfolge der Vertäge in vertraege nicht verändert wird."""
+    damit die Originale-Reihenfolge der Vertäge 
+    in vertraege nicht verändert wird."""
     sortierte_vertraege = vertraege[:]
 
     # (Nested Loops): Verschachtelte for-Schleifen zur Sortierung
@@ -124,10 +139,12 @@ def vertraege_sortieren_kosten(vertraege):
         for j in range(i + 1, anzahl):
             # Monatskosten über calculations funktion berechnen
             preis_j = calculations.monatsbetrag_berechnen(
-                sortierte_vertraege[j][config.KEY_BETRAG], sortierte_vertraege[j][config.KEY_RHYTHMUS]
+                sortierte_vertraege[j][config.KEY_BETRAG], 
+                sortierte_vertraege[j][config.KEY_RHYTHMUS]
                 )
             preis_i = calculations.monatsbetrag_berechnen(
-                sortierte_vertraege[i][config.KEY_BETRAG], sortierte_vertraege[i][config.KEY_RHYTHMUS]
+                sortierte_vertraege[i][config.KEY_BETRAG], 
+                sortierte_vertraege[i][config.KEY_RHYTHMUS]
                 )
 
             # Wenn hinterer Vertrag teurer, tauschen
@@ -178,11 +195,15 @@ def vertrag_suchen(vertraege):
         print(terminal.MSG_KEINE_VERTRAEGE)
         terminal.pause_enter()
         return
-    suchbegriff = input("Suchbegriff eingeben (z.B. Spotify): ").strip().lower()
+    suchbegriff = input(
+        "Suchbegriff eingeben (z.B. Spotify): "
+        ).strip().lower()
     
     while not suchbegriff:
         print(terminal.MSG_UNGUELTIGE_EINGABE)
-        suchbegriff = input("Suchbegriff eingeben (z.B. Spotify): ").strip().lower()
+        suchbegriff = input(
+            "Suchbegriff eingeben (z.B. Spotify): "
+            ).strip().lower()
 
     gefundene = []
     for vertrag in vertraege:

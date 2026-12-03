@@ -13,9 +13,16 @@ MSG_KEINE_VERTRAEGE = "\nKeine Verträge vorhanden."
 MSG_UNGUELTIGE_EINGABE = "\nUngültige Eingabe."
 MSG_ZURUECK_MENU = "\nDrücke [Enter], um zurückzukehren..."
 MSG_POSITIVE_ZAHL = "\nBitte eine gültige Zahl grösser als 0 eingeben."
-MSG_MENU_ZAHLEN_UNGUELTIG = "\nUngültige Eingabe. Bitte eine Zahl (0-5) eingeben."
-MSG_SUBMENU_ZAHLEN_UNGUELTIG = "\nUngültige Eingabe. Bitte eine Zahl (0-5) eingeben."
-MSG_DATUM_UNGUELTIG = "\nUngültiges Format! Bitte YYYY-MM-DD eingeben (z.B. 2026-12-13)."
+MSG_MENU_ZAHLEN_UNGUELTIG = "\nUngültige Eingabe. " \
+"Bitte eine Zahl (0-5) eingeben."
+MSG_SUBMENU_ZAHLEN_UNGUELTIG = (
+    "\nUngültige Eingabe. "
+    "Bitte eine Zahl (0-5) eingeben."
+)
+MSG_DATUM_UNGUELTIG = (
+    "\nUngültiges Format! Bitte YYYY-MM-DD "
+    "eingeben (z.B. 2026-12-13)."
+)
 
 
 def bildschirm_leeren():
@@ -102,15 +109,19 @@ def zeige_tabelle(vertraege):
 
     for vertrag in vertraege:
         # Wenn kein Ablaufdatum existiert dann "-"
-        ablauf = (vertrag[config.KEY_ABLAUFDATUM] if vertrag.get(config.KEY_ABLAUFDATUM) else "-")
+        ablauf = (
+            vertrag[config.KEY_ABLAUFDATUM] 
+            if vertrag.get(config.KEY_ABLAUFDATUM) else "-"
+            )
 
         # Rythmus Standard = monatlich
         rhythmus = vertrag.get(config.KEY_RHYTHMUS, "monatlich")
 
         print(
             f"{vertrag[config.KEY_ID]:<4} | {vertrag[config.KEY_NAME]:<15} |"
-            f" {vertrag[config.KEY_KATEGORIE]:<12} | {vertrag[config.KEY_BETRAG]:<7.2f} CHF |"
-            f" {rhythmus:<10} | {ablauf:<10} | {vertrag[config.KEY_FRIST]:<4} Tage |"
+            f" {vertrag[config.KEY_KATEGORIE]:<12} | "
+            f"{vertrag[config.KEY_BETRAG]:<7.2f} CHF | {rhythmus:<10} | "
+            f"{ablauf:<10} | {vertrag[config.KEY_FRIST]:<4} Tage |"
             f" {vertrag[config.KEY_NOTIZ]}")
     print("=" * 102)
 
