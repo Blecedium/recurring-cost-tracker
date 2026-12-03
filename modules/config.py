@@ -3,6 +3,7 @@
 
 DATEI_PFAD = "vertraege.json"
 BUDGET_PFAD = "budget.json"
+EXPORT_PFAD = "vertraege_export.txt"
 
 
 """Maximalbudget für die Budgetprüfung (US-06)"""
