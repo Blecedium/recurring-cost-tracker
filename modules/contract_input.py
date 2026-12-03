@@ -8,7 +8,7 @@ from modules import config
 
 def vertragnamen_erfassen():
     """Erfasst einen neuen Namen für einen Vertrag"""
-    name = input("Name des Vertages / Abo: ").strip()
+    name = input("Name des Vertrages / Abo: ").strip()
     while not name:
         print("Der Name darf nicht leer sein!")
         name = input("Name des Vertrages / Abo: ").strip()
@@ -41,7 +41,7 @@ def betrag_erfassen():
 
 
 def zahlungsrhythmus_erfassen():
-    """Erfasst einen neuen Zahlungsrhythmus für """
+    """Erfasst einen neuen Zahlungsrhythmus für einen Vertrag"""
     rhythmus_eingabe = input(
         "Zahlungsrhythmus ([m]onatlich / [j]ährlich) [Standard: m]: "
         ).strip().lower()
