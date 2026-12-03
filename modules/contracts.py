@@ -1,4 +1,4 @@
-"""Vertragsverwaltung und bearbeitung"""
+"""Vertragsverwaltung und -bearbeitung"""
 
 
 from datetime import date

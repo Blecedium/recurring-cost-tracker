@@ -1,4 +1,4 @@
-"""Eingabeaurufe für Vertraganpassungen / -erfassung"""
+"""Eingabeaurufe für Vertragsverwaltung und -bearbeitung"""
 
 
 from datetime import date
