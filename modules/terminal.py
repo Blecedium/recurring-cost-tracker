@@ -25,6 +25,7 @@ MSG_DATUM_UNGUELTIG = (
 )
 
 
+# (Cyrill Schreyvogel)
 def bildschirm_leeren():
     """Funktion um das Terminal zu leeren"""
     command = "cls" if os.name == "nt" else "clear"
@@ -32,6 +33,7 @@ def bildschirm_leeren():
     print("\n")
 
 
+# (Cyrill Schreyvogel)
 def zeige_menu():
     """Gibt das Menu in der Konsole aus"""
     bildschirm_leeren()
@@ -47,6 +49,7 @@ def zeige_menu():
     print("=" * 35)
 
 
+# (Cyrill Schreyvogel)
 def zeige_untermenu():
     """Gibt das Untermenü für die Anzeigen Funktionen aus"""
     bildschirm_leeren()
@@ -62,26 +65,31 @@ def zeige_untermenu():
     print("=" * 35)
 
 
+# (Cyrill Schreyvogel)
 def warte_2s():
     """Lässt das Terminal 2 Sek. warten"""
     time.sleep(2)
 
 
+# (Cyrill Schreyvogel)
 def warte_4s():
     """Lässt das Terminal 4 Sek. warten"""
     time.sleep(4)
 
 
+# (Cyrill Schreyvogel)
 def pause_enter():
     """Pausiert bis Enter grdrückt wird"""
     input(MSG_ZURUECK_MENU)
 
 
+# (Cyrill Schreyvogel)
 def zeige_titel(titel):
     """Gibt die Überschrift des Abschnittes aus"""
     print(f"\n--- {titel.upper()} ---")
 
 
+# (Cyrill Schreyvogel)
 def zeige_willkommen():
     """Willkommens Nachricht"""
     print("=" * 55)
@@ -90,6 +98,7 @@ def zeige_willkommen():
     print("=" * 55 + "\n")
 
 
+# (Cyrill Schreyvogel)
 def menu_auswahl_abfrage(max_option):
     """Fragt die Menuabwahl ab und wandelt diese in eine Zahl um."""
     eingabe = input(f"Bitte wähle eine Ansicht (0-{max_option}): ").strip()
@@ -99,6 +108,7 @@ def menu_auswahl_abfrage(max_option):
         return -1
 
 
+# (Cyrill Schreyvogel)
 def zeige_tabelle(vertraege):
     """Gibt eine formatierte Tabelle der Verträge aus inkl. Details"""
     print(
@@ -108,13 +118,13 @@ def zeige_tabelle(vertraege):
     print("=" * 102)
 
     for vertrag in vertraege:
-        # Wenn kein Ablaufdatum existiert dann "-"
+        # Wenn kein Ablaufdatum existiert dann "-" (Babith Sinnathurai)
         ablauf = (
             vertrag[config.KEY_ABLAUFDATUM] 
             if vertrag.get(config.KEY_ABLAUFDATUM) else "-"
             )
 
-        # Rythmus Standard = monatlich
+        # Rythmus Standard = monatlich (Babith Sinnathurai)
         rhythmus = vertrag.get(config.KEY_RHYTHMUS, "monatlich")
 
         print(
@@ -126,6 +136,7 @@ def zeige_tabelle(vertraege):
     print("=" * 102)
 
 
+# (Cyrill Schreyvogel)
 def programm_ende(vertraege):
     """Gibt eine Nachricht und speichert die Verträge in der Datei."""
     print("Programm wird beendet. Tschüss!")

@@ -1,1 +1,92 @@
-[]
+[
+    {
+        "id": 1,
+        "name": "Miete Wohnung",
+        "kategorie": "Wohnen",
+        "betrag": 1450.0,
+        "rhythmus": "monatlich",
+        "ablaufdatum": "",
+        "frist_tage": 90,
+        "notiz": "Inkl. Nebenkosten, 3. OG"
+    },
+    {
+        "id": 2,
+        "name": "Grundversicherung",
+        "kategorie": "Gesundheit",
+        "betrag": 385.5,
+        "rhythmus": "monatlich",
+        "ablaufdatum": "2026-12-31",
+        "frist_tage": 30,
+        "notiz": "Franchise 2500 CHF, Policen-Nr. 883921"
+    },
+    {
+        "id": 3,
+        "name": "Netflix Standard",
+        "kategorie": "Streaming",
+        "betrag": 18.9,
+        "rhythmus": "monatlich",
+        "ablaufdatum": "",
+        "frist_tage": 30,
+        "notiz": "HD-Abo"
+    },
+    {
+        "id": 4,
+        "name": "Auto Leasing",
+        "kategorie": "Mobilität",
+        "betrag": 320.0,
+        "rhythmus": "monatlich",
+        "ablaufdatum": "2028-06-30",
+        "frist_tage": 60,
+        "notiz": "Vertrag AMAG Nr. L-99210"
+    },
+    {
+        "id": 5,
+        "name": "SBB Halbtax Plus",
+        "kategorie": "Mobilität",
+        "betrag": 190.0,
+        "rhythmus": "jährlich",
+        "ablaufdatum": "2027-10-31",
+        "frist_tage": 30,
+        "notiz": "SwissPass-Erneuerung"
+    },
+    {
+        "id": 6,
+        "name": "Fitnessstudio Jahresabo",
+        "kategorie": "Freizeit",
+        "betrag": 790.0,
+        "rhythmus": "jährlich",
+        "ablaufdatum": "2026-12-08",
+        "frist_tage": 30,
+        "notiz": "Achtung: Automatische Verlängerung prüfen"
+    },
+    {
+        "id": 7,
+        "name": "Swisscom Handyabo",
+        "kategorie": "Kommunikation",
+        "betrag": 59.9,
+        "rhythmus": "monatlich",
+        "ablaufdatum": "2027-05-31",
+        "frist_tage": 30,
+        "notiz": "SIM-Karte Nr. 079 123 45 67"
+    },
+    {
+        "id": 8,
+        "name": "Mobiliar Hausrat & Haftpflicht",
+        "kategorie": "Versicherung",
+        "betrag": 360.0,
+        "rhythmus": "jährlich",
+        "ablaufdatum": "2027-12-31",
+        "frist_tage": 60,
+        "notiz": "Kombipolice Haushalt"
+    },
+    {
+        "id": 9,
+        "name": "Spotify Family",
+        "kategorie": "Streaming",
+        "betrag": 20.9,
+        "rhythmus": "monatlich",
+        "ablaufdatum": "",
+        "frist_tage": 14,
+        "notiz": "Mit Fam geteilt"
+    }
+]

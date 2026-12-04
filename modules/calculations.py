@@ -6,7 +6,7 @@ from modules import config
 from modules import storage
 from modules import terminal
 
-
+# (Babith Sinnathurai)
 def tage_bis_datum(ablaufdatum_str):
     """Berechnet die verbleibenden Tage bis zum Ablaufdatum.
     Liest das Format 'YYYY-MM-DD' ein."""
@@ -22,7 +22,7 @@ def tage_bis_datum(ablaufdatum_str):
     except (ValueError, IndexError, AttributeError):
         return 999
 
-
+# (Babith Sinnathurai)
 def ablauf_erinnerung_pruefen(vertraege):
     """Liegt das Ablaufdatum eines Abos in 7 oder weniger Tagen 
     in der Zukunft, wird direkt beim Start der Anwendung vor 
@@ -49,7 +49,7 @@ def ablauf_erinnerung_pruefen(vertraege):
         print("=" * 35)
     return warnungen_vorhanden
 
-
+# (Babith Sinnathurai)
 def monatsbetrag_berechnen(betrag, rhythmus):
     """US-05: Rechnet nicht-monatliche Verträge auf Monatsbetrag um."""
     rhythmus_bereinigt = rhythmus.strip().lower()
@@ -59,7 +59,7 @@ def monatsbetrag_berechnen(betrag, rhythmus):
     else:
         return betrag
 
-
+# (Babith Sinnathurai)
 def monatsueberblick_anzeigen(vertraege):
     """
     Finanzielle Monatsauswertung:
@@ -136,7 +136,7 @@ def budget_anpassen():
                 "Ungültige Eingabe! Bitte eine Zahl eingeben (z. B. 250.00)."
                 )
 
-
+# (Babith Sinnathurai)
 def budget_pruefen(vertraege, max_budget):
     """US-06: Warnung bei >= 90 % Auslastung des Monatsbudgets."""
     if max_budget <= 0:
@@ -157,6 +157,7 @@ def budget_pruefen(vertraege, max_budget):
             )
 
 
+# (Cyrill Schreyvogel)
 def monatsauswertung_anzeigen(vertraege):
     """Kombinierte Funktion
     Monats- und Budgetauswertung"""

@@ -7,6 +7,7 @@ from modules import config
 from modules import contract_input
 
 
+# (Cyrill Schreyvogel)
 def vertrag_erfassen(vertraege):
     """US-01: Erfasst einen Vertrag und fügt diesen der Liste hinzu"""
     terminal.bildschirm_leeren()
@@ -39,6 +40,7 @@ def vertrag_erfassen(vertraege):
     terminal.warte_2s()
 
 
+# (Cyrill Schreyvogel)
 def uebersicht_anzeigen(vertraege):
     """US-02 Formatierte Tabellenanzeige aller Verträge"""
     terminal.bildschirm_leeren()
@@ -55,6 +57,7 @@ def uebersicht_anzeigen(vertraege):
     terminal.pause_enter()
 
 
+# (Cyrill Schreyvogel)
 def vertrag_bearbeiten(vertraege):
     """US-03 Bearbeiten eines bestehenden Vertrag"""
     terminal.bildschirm_leeren()
@@ -114,6 +117,7 @@ def vertrag_loeschen(vertraege):
         terminal.warte_2s()
 
 
+# (Cyrill Schreyvogel)
 def fortlaufende_id_erstellen(vertraege):
     """Erstellt eine Fortlaufende ID für den Vertrag"""
     neue_id = max([v[config.KEY_ID] for v in vertraege], default=0) + 1

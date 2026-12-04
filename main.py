@@ -9,6 +9,7 @@ from modules import storage
 from modules import terminal
 
 
+# (Cyrill Schreyvogel)
 def main():
     """Zur Steuerung der Konsole und für den Kontrollfluss."""
     terminal.bildschirm_leeren()
@@ -17,7 +18,7 @@ def main():
     vertraege = storage.daten_laden()
     config.MAX_BUDGET = storage.budget_laden()
 
-    # US-04: Erinnerung vor dem Menu anzeigen
+    # US-04: Erinnerung vor dem Menu anzeigen (Babith Sinnathurai)
     hat_warnung = calculations.ablauf_erinnerung_pruefen(vertraege)
     if hat_warnung:
         terminal.pause_enter()

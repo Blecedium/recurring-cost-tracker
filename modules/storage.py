@@ -5,6 +5,7 @@ import json
 from modules import config
 
 
+# (Cyrill Schreyvogel)
 def daten_laden():
     """Lädt die Verträge aus der JSON-Datei. 
     Falls die Datei noch nicht exisitert, 
@@ -16,6 +17,7 @@ def daten_laden():
         return []
 
 
+# (Cyrill Schreyvogel)
 def daten_speichern(vertraege):
     """Speichert die aktuelle Liste der Verträge in der JSON Datei"""
     with open(config.DATEI_PFAD, "w", encoding="utf-8") as datei:

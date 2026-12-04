@@ -155,6 +155,7 @@ def vertraege_sortieren_kosten(vertraege):
     return sortierte_vertraege
 
 
+# (Cyrill Schreyvogel)
 def untermenu_anzeigen(vertraege):
     """Steuert das Untermenu für die verschiedenen Ansichten"""
 
