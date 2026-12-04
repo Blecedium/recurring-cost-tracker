@@ -7,6 +7,7 @@ from modules import contracts
 from modules import search_filter
 from modules import storage
 from modules import terminal
+from modules import export
 
 
 # (Cyrill Schreyvogel)
@@ -39,6 +40,8 @@ def main():
             contracts.vertrag_loeschen(vertraege)
         elif auswahl == 5:
             calculations.monatsauswertung_anzeigen(vertraege)
+        elif auswahl == 6:
+            export.daten_als_txt_exportieren(vertraege)
         elif auswahl == 0:
             terminal.programm_ende(vertraege)
             break
