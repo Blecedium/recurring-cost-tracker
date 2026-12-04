@@ -6,7 +6,7 @@ from modules import contracts
 from modules import calculations
 from modules import config
 
-
+# (Thilaxan Balachandran)
 def kategorie_filtern(vertraege):
     """US-07: Nach Kategorie filtern"""
     terminal.bildschirm_leeren()
@@ -67,7 +67,7 @@ def kategorie_auswaehlen(vertraege):
         terminal.warte_2s()
         return None
 
-
+# (Thilaxan Balachandran)
 def kurze_fristen_anzeigen(vertraege):
     """US-08 Kündigungsfrist überprüfen"""
     terminal.bildschirm_leeren()

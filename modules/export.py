@@ -1,5 +1,6 @@
-"""Exportfunktionen für die Verträge"""
+# (Thilaxan Balachandran)
 
+"""Exportfunktionen für die Verträge"""
 from modules import config
 from modules import terminal
 

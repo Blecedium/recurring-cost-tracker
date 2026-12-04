@@ -84,7 +84,7 @@ def vertrag_bearbeiten(vertraege):
     print(f"\nVertrag '{ziel[config.KEY_NAME]}' erfolgreich aktualisiert.")
     terminal.warte_2s()
 
-
+# (Thilaxan Balachandran)
 def vertrag_loeschen(vertraege):
     """US-09: Löscht einen Vertrag nach ID"""
     terminal.bildschirm_leeren()
