@@ -39,7 +39,7 @@ def betrag_erfassen():
             print(terminal.MSG_POSITIVE_ZAHL)
     return betrag
 
-
+#  (Babith Sinnathurai)
 def zahlungsrhythmus_erfassen():
     """Erfasst einen neuen Zahlungsrhythmus für einen Vertrag"""
     rhythmus_eingabe = input(
@@ -135,7 +135,7 @@ def vertragsdaten_aktualisieren(ziel):
         except ValueError:
             print(terminal.MSG_POSITIVE_ZAHL)
 
-    # Zahlungsrythmus (monatlich / jährlich)
+    # Zahlungsrythmus (monatlich / jährlich) (Babith Sinnathurai)
     eingabe = input(
         f"Zahlungsrythmus (j/m) [{ziel[config.KEY_RHYTHMUS]}]: "
         ).strip().lower()

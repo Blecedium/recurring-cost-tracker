@@ -108,13 +108,13 @@ def zeige_tabelle(vertraege):
     print("=" * 102)
 
     for vertrag in vertraege:
-        # Wenn kein Ablaufdatum existiert dann "-"
+        # Wenn kein Ablaufdatum existiert dann "-" (Babith Sinnathurai)
         ablauf = (
             vertrag[config.KEY_ABLAUFDATUM] 
             if vertrag.get(config.KEY_ABLAUFDATUM) else "-"
             )
 
-        # Rythmus Standard = monatlich
+        # Rythmus Standard = monatlich (Babith Sinnathurai)
         rhythmus = vertrag.get(config.KEY_RHYTHMUS, "monatlich")
 
         print(
