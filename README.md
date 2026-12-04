@@ -191,10 +191,10 @@ recurring-cost-tracker/
 
 Name | Verantwortung / User Stories
 | :--- | :--- |
-Cyrill Schreyvogel | US-01, US-02, US-03 & US-12: Vertrag erfassen, Gesamtübersicht, Einträge bearbeiten & Notizfeld
+Cyrill Schreyvogel | US-01, US-02, US-03: Vertrag erfassen, Gesamtübersicht, Einträge bearbeiten & Notizfeld
 Babith Sinnathurai | US-04, US-05 & US-06: Ablauf-Erinnerung beim Start, Monatsüberblick & Budget-Warnung (calculations.py)
 Thilaxan Balachandran | US-07, US-08 & US-09: Nach Kategorie filtern, kurze Kündigungsfristen (<= 30 Tage) anzeigen & Vertrag löschen sowie Projektdokumentation (README.md)
-Vithuschan Jeyatharan | US-10 & US-11: Nach Kosten sortieren & schnelle Textsuche
+Vithuschan Jeyatharan | US-10, US-11 & US-12: Nach Kosten sortieren & schnelle Textsuche
 
 ## Hilfsmittel & Quellen
 
