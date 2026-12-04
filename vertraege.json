@@ -6,7 +6,7 @@
         "betrag": 1450.0,
         "rhythmus": "monatlich",
         "ablaufdatum": "",
-        "kuendigungsfrist_tage": 90,
+        "frist_tage": 90,
         "notiz": "Inkl. Nebenkosten, 3. OG"
     },
     {
@@ -16,7 +16,7 @@
         "betrag": 385.5,
         "rhythmus": "monatlich",
         "ablaufdatum": "2026-12-31",
-        "kuendigungsfrist_tage": 30,
+        "frist_tage": 30,
         "notiz": "Franchise 2500 CHF, Policen-Nr. 883921"
     },
     {
@@ -26,7 +26,7 @@
         "betrag": 18.9,
         "rhythmus": "monatlich",
         "ablaufdatum": "",
-        "kuendigungsfrist_tage": 30,
+        "frist_tage": 30,
         "notiz": "HD-Abo"
     },
     {
@@ -36,7 +36,7 @@
         "betrag": 320.0,
         "rhythmus": "monatlich",
         "ablaufdatum": "2028-06-30",
-        "kuendigungsfrist_tage": 60,
+        "frist_tage": 60,
         "notiz": "Vertrag AMAG Nr. L-99210"
     },
     {
@@ -46,7 +46,7 @@
         "betrag": 190.0,
         "rhythmus": "jährlich",
         "ablaufdatum": "2027-10-31",
-        "kuendigungsfrist_tage": 30,
+        "frist_tage": 30,
         "notiz": "SwissPass-Erneuerung"
     },
     {
@@ -56,7 +56,7 @@
         "betrag": 790.0,
         "rhythmus": "jährlich",
         "ablaufdatum": "2026-12-08",
-        "kuendigungsfrist_tage": 30,
+        "frist_tage": 30,
         "notiz": "Achtung: Automatische Verlängerung prüfen"
     },
     {
@@ -66,7 +66,7 @@
         "betrag": 59.9,
         "rhythmus": "monatlich",
         "ablaufdatum": "2027-05-31",
-        "kuendigungsfrist_tage": 30,
+        "frist_tage": 30,
         "notiz": "SIM-Karte Nr. 079 123 45 67"
     },
     {
@@ -76,7 +76,7 @@
         "betrag": 360.0,
         "rhythmus": "jährlich",
         "ablaufdatum": "2027-12-31",
-        "kuendigungsfrist_tage": 60,
+        "frist_tage": 60,
         "notiz": "Kombipolice Haushalt"
     },
     {
@@ -86,7 +86,7 @@
         "betrag": 20.9,
         "rhythmus": "monatlich",
         "ablaufdatum": "",
-        "kuendigungsfrist_tage": 14,
+        "frist_tage": 14,
         "notiz": "Mit Fam geteilt"
     }
 ]
