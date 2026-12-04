@@ -14,7 +14,7 @@ MSG_UNGUELTIGE_EINGABE = "\nUngültige Eingabe."
 MSG_ZURUECK_MENU = "\nDrücke [Enter], um zurückzukehren..."
 MSG_POSITIVE_ZAHL = "\nBitte eine gültige Zahl grösser als 0 eingeben."
 MSG_MENU_ZAHLEN_UNGUELTIG = "\nUngültige Eingabe. " \
-"Bitte eine Zahl (0-5) eingeben."
+"Bitte eine Zahl (0-6) eingeben."
 MSG_SUBMENU_ZAHLEN_UNGUELTIG = (
     "\nUngültige Eingabe. "
     "Bitte eine Zahl (0-5) eingeben."
@@ -45,6 +45,7 @@ def zeige_menu():
     print("3: Vertrag bearbeiten")
     print("4: Vertrag löschen")
     print("5: Monatskosten und Budget prüfen")
+    print("6: Verträge als Textdatei exportieren")
     print("0: Programm beenden")
     print("=" * 35)
 
