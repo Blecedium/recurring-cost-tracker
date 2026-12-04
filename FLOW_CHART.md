@@ -28,8 +28,9 @@ Dieses Dokument beschreibt den Kontrollfluss (Control Flow) und die Entscheidung
  │      │      3: Vertrag bearbeiten (US-03, US-12)
  │      │      4: Vertrag löschen (US-09)
  │      │      5: Monatskosten und Budget prüfen (US-05, US-06)
+ │      │      6: Verträge als Textdatei exportieren
  │      │      0: Programm beenden
- │      │  • Abfrage: choice = input("Bitte wähle eine Option (0-5): ")
+ │      │  • Abfrage: choice = input("Bitte wähle eine Option (0-6): ")
  │      │
  │      ▼
  │   [5. PROCESSING: DECISION LOGIC (IF - ELIF - ELSE)]
@@ -56,11 +57,14 @@ Dieses Dokument beschreibt den Kontrollfluss (Control Flow) und die Entscheidung
  │      ├── ELIF choice == 5:
  │      │     └─► Budget prüfen/anpassen -> Monatsauswertung & 90%-Warnung
  │      │
+ │      ├── ELIF choice == 6:
+ │      │
+ │      │     └─► Alle Verträge formatieren -> In vertraege_export.txt speichern
  │      ├── ELIF choice == 0:
  │      │     └─► Verabschiedung -> Daten speichern -> break (Schleife beenden)
  │      │
  │      └── ELSE / ValueError:
- │            └─► Fehlermeldung ("Ungültige Eingabe. Bitte eine Zahl (0-5) eingeben.")
+ │            └─► Fehlermeldung ("Ungültige Eingabe. Bitte eine Zahl (0-6) eingeben.")
  │
  └──────┴─► [Zurück zum Hauptmenü]
 

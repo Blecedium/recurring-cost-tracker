@@ -28,7 +28,7 @@ def main():
 
     while True:
         terminal.zeige_menu()
-        auswahl = terminal.menu_auswahl_abfrage(5)
+        auswahl = terminal.menu_auswahl_abfrage(6)
 
         if auswahl == 1:
             contracts.vertrag_erfassen(vertraege)

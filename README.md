@@ -12,8 +12,7 @@ Das Programm hilft dabei, den Überblick über die monatlichen Ausgaben zu behal
 * Kategorien und Filter: Ausgaben nach Bereichen (wie Wohnen oder Freizeit) filtern.
 * Kosten berechnen: Gesamte Monats- und Jahreskosten automatisch zusammenrechnen.
 * Automatische Warnung beim Programmstart, wenn ein Abo in 7 Tagen abläuft, sowie interaktive Anpassung des Maximalbudgets (Standard: CHF 200.00) mit Warnhinweis ab 90 % Auslastung.
-* Speichern und Laden: Automatische Speicherung aller Verträge in 'vertraege.json' und des persönlichen Maximalbudgets in 'budget.json'.
-
+* Speichern, Laden und Exportieren: Automatische Speicherung aller Verträge in 'vertraege.json' und des persönlichen Maximalbudgets in 'budget.json' sowie Export der Vertragsübersicht als Textdatei ('vertraege_export.txt').
 ---
 
 ## Analyse
@@ -175,7 +174,8 @@ recurring-cost-tracker/
 |    |--- config.py               # Zentrale Konfiguration (Dateipfade, Standardbudget & Keys)
 |    |--- storage.py              # Datenhaltung: Laden & Speichern von JSON-Daten
 |    |--- contracts.py            # Vertragsverwaltung: Erfassen, Übersicht, Bearbeiten & Löschen
-|    |--- contract-input.py       # Terminal-Eingabe & Validierung
+|    |--- contract_input.py       # Terminal-Eingabe & Validierung
+|    |--- export.py               # Exportfunktionen: Verträge als Textdatei (.txt) speichern
 |    |--- search_filter.py        # Untermenü sowie Filter-, Sortier- & Suchfunktionen
 |    |--- calculations.py         # Berechnungen: Monatsbeträge, Auswertungen, Budget & Ablaufwarnung
 |    |--- terminal.py             # Konsolen-UI: Menüs, Tabellenformatierung, Texte & Hilfsfunktionen
