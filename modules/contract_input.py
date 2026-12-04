@@ -6,6 +6,7 @@ from modules import terminal
 from modules import config
 
 
+# (Cyrill Schreyvogel)
 def vertragnamen_erfassen():
     """Erfasst einen neuen Namen für einen Vertrag"""
     name = input("Name des Vertrages / Abo: ").strip()
@@ -15,6 +16,7 @@ def vertragnamen_erfassen():
     return name
 
 
+# (Cyrill Schreyvogel)
 def kategorie_erfassen():
     """Erfasst eine neue Kategorie für einen Vertrag"""
     kategorie = input(
@@ -25,6 +27,7 @@ def kategorie_erfassen():
     return kategorie
 
 
+# (Cyrill Schreyvogel)
 def betrag_erfassen():
     """Erfasst einen Betrag für den Vertrag"""
     while True:
@@ -39,6 +42,7 @@ def betrag_erfassen():
             print(terminal.MSG_POSITIVE_ZAHL)
     return betrag
 
+
 #  (Babith Sinnathurai)
 def zahlungsrhythmus_erfassen():
     """Erfasst einen neuen Zahlungsrhythmus für einen Vertrag"""
@@ -52,6 +56,7 @@ def zahlungsrhythmus_erfassen():
     return rhythmus
 
 
+# (Cyrill Schreyvogel)
 def ablaufdatum_erfassen():
     """Erfasst ein neues Ablaufdatum für einen Vertrag"""
     while True:
@@ -78,6 +83,7 @@ def ablaufdatum_erfassen():
     return ablaufdatum
 
 
+# (Cyrill Schreyvogel)
 def kuendigungsfrist_erfassen():
     """Erfasst eine neue Kündigungsfrist für einen Vertrag"""
     while True:
@@ -104,6 +110,7 @@ def notitz_erfassen():
     return notiz
 
 
+# (Cyrill Schreyvogel)
 def vertragsdaten_aktualisieren(ziel):
     """Fragt, ob die aktuellen Angaben im bestehden Vertrag 
     angepasst werden sollten und durch was diese ersetzt werden sollten."""

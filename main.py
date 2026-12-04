@@ -9,6 +9,7 @@ from modules import storage
 from modules import terminal
 
 
+# (Cyrill Schreyvogel)
 def main():
     """Zur Steuerung der Konsole und für den Kontrollfluss."""
     terminal.bildschirm_leeren()

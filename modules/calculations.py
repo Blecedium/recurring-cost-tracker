@@ -157,6 +157,7 @@ def budget_pruefen(vertraege, max_budget):
             )
 
 
+# (Cyrill Schreyvogel)
 def monatsauswertung_anzeigen(vertraege):
     """Kombinierte Funktion
     Monats- und Budgetauswertung"""
