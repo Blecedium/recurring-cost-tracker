@@ -49,5 +49,6 @@ def main():
             print(terminal.MSG_MENU_ZAHLEN_UNGUELTIG)
             terminal.warte_2s()
 
+
 if __name__ == "__main__":
     main()

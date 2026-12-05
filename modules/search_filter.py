@@ -24,7 +24,7 @@ def kategorie_filtern(vertraege):
     # Gefundene Verträge in neuer Liste sammeln
     gefundene = []
     for vertrag in vertraege:
-           if vertrag[config.KEY_KATEGORIE] == gewaehlte_kat:
+        if vertrag[config.KEY_KATEGORIE] == gewaehlte_kat:
             gefundene.append(vertrag)
 
     # Ergebnisse in einer Liste ausgegeben
@@ -94,7 +94,7 @@ def kurze_fristen_anzeigen(vertraege):
 
 # (Vituschan Jeyatharan)
 def kosten_sortieren(vertraege):
-    """"Sortiert die vorhandenen Verträge 
+    """Sortiert die vorhandenen Verträge 
     nach den Monatskosten (teuerste zu oberst)"""
     terminal.bildschirm_leeren()
     terminal.zeige_titel("VERTRÄGE NACH KOSTEN SORTIERT (TEUERSTE ZUERST)")

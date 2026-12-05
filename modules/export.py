@@ -41,17 +41,16 @@ def daten_als_txt_exportieren(vertraege):
     if terminal.leere_vertraege(vertraege):
         return
 
-
+    """Am Ende automatisch. 'datei.write()' schreibt 
+    den Text direkt in die Datei."""
     with open(config.EXPORT_PFAD, "w", encoding="utf-8") as datei:
-    # Am Ende automatisch. 'datei.write()' 
-    # schreibt den Text direkt in die Datei.
         datei.write("=" * 60 + "\n")
         datei.write("          RECURRING COST TRACKER - VERTRAGSEXPORT\n")
         datei.write("=" * 60 + "\n\n")
         for vertrag in vertraege:
             datei.write(vertrag_als_text_formatieren(vertrag))
 
-# Rückmeldung für den Nutzer, wo die Datei gespeichert wurde
+    # Rückmeldung für den Nutzer, wo die Datei gespeichert wurde
     print(
         f"Alle Verträge wurden erfolgreich nach "
         f"'{config.EXPORT_PFAD}' exportiert."
