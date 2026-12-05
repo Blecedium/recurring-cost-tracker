@@ -1,9 +1,9 @@
-# (Thilaxan Balachandran)
-
 """Exportfunktionen für die Verträge"""
 from modules import config
 from modules import terminal
 
+
+# (Thilaxan Balachandran)
 def vertrag_als_text_formatieren(vertrag):
     """Formatiert einen einzelnen Vertrag als lesbaren Textblock."""
     # .get() verhindert einen KeyError, falls optionale Felder im Dictionary fehlen.
@@ -31,6 +31,8 @@ def vertrag_als_text_formatieren(vertrag):
         + "-" * 60 + "\n"   
     )
 
+
+# (Thilaxan Balachandran)
 def daten_als_txt_exportieren(vertraege):
     """Exportiert alle Verträge übersichtlich in eine Textdatei."""
     terminal.bildschirm_leeren()

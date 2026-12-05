@@ -6,6 +6,7 @@ from modules import config
 from modules import storage
 from modules import terminal
 
+
 # (Babith Sinnathurai)
 def tage_bis_datum(ablaufdatum_str):
     """Berechnet die verbleibenden Tage bis zum Ablaufdatum.
@@ -21,6 +22,7 @@ def tage_bis_datum(ablaufdatum_str):
         return (ablauf - heute).days
     except (ValueError, IndexError, AttributeError):
         return 999
+
 
 # (Babith Sinnathurai)
 def ablauf_erinnerung_pruefen(vertraege):
@@ -49,6 +51,7 @@ def ablauf_erinnerung_pruefen(vertraege):
         print("=" * 35)
     return warnungen_vorhanden
 
+
 # (Babith Sinnathurai)
 def monatsbetrag_berechnen(betrag, rhythmus):
     """US-05: Rechnet nicht-monatliche Verträge auf Monatsbetrag um."""
@@ -58,6 +61,7 @@ def monatsbetrag_berechnen(betrag, rhythmus):
     # Standard: monatlich
     else:
         return betrag
+
 
 # (Babith Sinnathurai)
 def monatsueberblick_anzeigen(vertraege):
@@ -105,6 +109,7 @@ def monatsueberblick_anzeigen(vertraege):
     return gesamttotal
 
 
+# (Vituschan Jeyatharan)
 def budget_anpassen():
     """Fragt das gewünschte Maximalbudget beim Benutzer im Terminal ab.
     Drückt der Benutzer nur [Enter] wird "Aktuelles Maximalbudget" genutzt."""
@@ -135,6 +140,7 @@ def budget_anpassen():
             print(
                 "Ungültige Eingabe! Bitte eine Zahl eingeben (z. B. 250.00)."
                 )
+
 
 # (Babith Sinnathurai)
 def budget_pruefen(vertraege, max_budget):

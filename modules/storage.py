@@ -24,6 +24,7 @@ def daten_speichern(vertraege):
         json.dump(vertraege, datei,  indent=4, ensure_ascii=False)
 
 
+# (Vituschan Jeyatharan)
 def budget_laden():
     """
     Lädt das gespeicherte Maximalbudget aus der JSON-Datei.
@@ -38,6 +39,7 @@ def budget_laden():
         return config.MAX_BUDGET
 
 
+# (Vituschan Jeyatharan)
 def budget_speichern(max_budget):
     """
     Speichert das angepasste Maximalbudget dauerhaft in der JSON-Datei.

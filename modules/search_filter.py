@@ -6,6 +6,7 @@ from modules import contracts
 from modules import calculations
 from modules import config
 
+
 # (Thilaxan Balachandran)
 def kategorie_filtern(vertraege):
     """US-07: Nach Kategorie filtern"""
@@ -36,6 +37,7 @@ def kategorie_filtern(vertraege):
     terminal.pause_enter()
 
 
+# (Thilaxan Balachandran)
 def kategorie_auswaehlen(vertraege):
     """Zeigt Kategorien an und lässt User eine auswählen
     gibt die Ausgewähle Kategorie dann zurück oder None"""
@@ -67,6 +69,7 @@ def kategorie_auswaehlen(vertraege):
         terminal.warte_2s()
         return None
 
+
 # (Thilaxan Balachandran)
 def kurze_fristen_anzeigen(vertraege):
     """US-08 Kündigungsfrist überprüfen"""
@@ -92,6 +95,7 @@ def kurze_fristen_anzeigen(vertraege):
     terminal.pause_enter()
     
 
+# (Vituschan Jeyatharan)
 def kosten_sortieren(vertraege):
     """"Sortiert die vorhandenen Verträge 
     nach den Monatskosten (teuerste zu oberst)"""
@@ -127,6 +131,7 @@ def kosten_sortieren(vertraege):
     terminal.pause_enter()
 
 
+# (Vituschan Jeyatharan)
 def vertraege_sortieren_kosten(vertraege):
     """Alias vs Copy: Mit slicing [:] eine echte Kopie anlegen,
     damit die Originale-Reihenfolge der Vertäge 
@@ -187,6 +192,7 @@ def untermenu_anzeigen(vertraege):
             terminal.warte_2s()
 
 
+# (Vituschan Jeyatharan)
 def vertrag_suchen(vertraege):
     """US-11: Nach dem Namen eines Abos suchen"""
     terminal.bildschirm_leeren()
