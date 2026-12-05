@@ -13,6 +13,7 @@ Das Programm hilft dabei, den Überblick über die monatlichen Ausgaben zu behal
 * Kosten berechnen: Gesamte Monats- und Jahreskosten automatisch zusammenrechnen.
 * Automatische Warnung beim Programmstart, wenn ein Abo in 7 Tagen abläuft, sowie interaktive Anpassung des Maximalbudgets (Standard: CHF 200.00) mit Warnhinweis ab 90 % Auslastung.
 * Speichern, Laden und Exportieren: Automatische Speicherung aller Verträge in 'vertraege.json' und des persönlichen Maximalbudgets in 'budget.json' sowie Export der Vertragsübersicht als Textdatei ('vertraege_export.txt').
+
 ---
 
 ## Analyse
@@ -150,8 +151,8 @@ Die Anwendung erfüllt alle drei zentralen Anforderungen des Moduls:
     * Sicherheitsabfragen vor dem Löschen verhindern versehentlichen Datenverlust.
 3. Dateiverarbeitung (Read/Write)
     * Input & Output ('vertraege.json')
-        Beim Programmstart werden gespeicherte Verträge über 'daten_laden()' aus der Datei 'vertraege.json' geladen (existiert die Datei noch nicht oder ist sie fehlerhaft, wird eine leere Liste '[]' zurückgegeben). Nach Änderungen (Erfassen, Bearbeiten, Löschen) werden die Daten über 'daten_speichern()' dauerhaft in 'vertraege.json' gesichert.
-        Das persönliche Maximalbudget wird beim Start über 'budget_laden()' eingelesen und bei einer Änderung über 'budget_speichern()' dauerhaft gespeichert.
+    Beim Programmstart werden gespeicherte Verträge über 'daten_laden()' aus der Datei 'vertraege.json' geladen (existiert die Datei noch nicht oder ist sie fehlerhaft, wird eine leere Liste '[]' zurückgegeben). Nach Änderungen (Erfassen, Bearbeiten, Löschen) werden die Daten über 'daten_speichern()' dauerhaft in 'vertraege.json' gesichert.
+    Das persönliche Maximalbudget wird beim Start über 'budget_laden()' eingelesen und bei einer Änderung über 'budget_speichern()' dauerhaft gespeichert.
 
 ## Implementierung
 ### Technologie
@@ -164,6 +165,7 @@ Die Anwendung erfüllt alle drei zentralen Anforderungen des Moduls:
     ```bash 
     python main.py
 
+    ```
 ### Repository-Struktur
 
 ```text
@@ -191,10 +193,10 @@ recurring-cost-tracker/
 
 Name | Verantwortung / User Stories
 | :--- | :--- |
-Cyrill Schreyvogel | US-01, US-02, US-03: Vertrag erfassen, Gesamtübersicht, Einträge bearbeiten & Notizfeld
+Cyrill Schreyvogel | US-01, US-02, US-03: Vertrag erfassen, Gesamtübersicht & Einträge bearbeiten
 Babith Sinnathurai | US-04, US-05 & US-06: Ablauf-Erinnerung beim Start, Monatsüberblick & Budget-Warnung (calculations.py)
 Thilaxan Balachandran | US-07, US-08 & US-09: Nach Kategorie filtern, kurze Kündigungsfristen (<= 30 Tage) anzeigen & Vertrag löschen sowie Projektdokumentation (README.md)
-Vithuschan Jeyatharan | US-10, US-11 & US-12: Nach Kosten sortieren & schnelle Textsuche
+Vithuschan Jeyatharan | US-10, US-11 & US-12: Nach Kosten sortieren, schnelle Textsuche & Notizfeld
 
 ## Hilfsmittel & Quellen
 
