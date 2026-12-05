@@ -125,6 +125,7 @@ def fortlaufende_id_erstellen(vertraege):
     return neue_id
 
 
+# (Cyrill Schreyvogel)
 def vertrag_suchen_id(vertraege):
     """Fragt nach der ID des Vertrags und gibt diesen zurück oder None"""
     try:

@@ -56,7 +56,7 @@ def ablauf_erinnerung_pruefen(vertraege):
 def monatsbetrag_berechnen(betrag, rhythmus):
     """US-05: Rechnet nicht-monatliche Verträge auf Monatsbetrag um."""
     rhythmus_bereinigt = rhythmus.strip().lower()
-    if rhythmus_bereinigt == "jährlich" or rhythmus_bereinigt == "jaerlich":
+    if rhythmus_bereinigt == "jährlich":
         return betrag / 12.0
     # Standard: monatlich
     else:

@@ -43,7 +43,7 @@ def betrag_erfassen():
     return betrag
 
 
-#  (Babith Sinnathurai)
+#  (Cyrill Schreyvogel)
 def zahlungsrhythmus_erfassen():
     """Erfasst einen neuen Zahlungsrhythmus für einen Vertrag"""
     rhythmus_eingabe = input(
@@ -104,6 +104,7 @@ def kuendigungsfrist_erfassen():
     return frist_tage
 
 
+# (Vituschan Jeyatharan)
 def notitz_erfassen():
     """Erfasst eine neue Notitz für einen Vertrag"""
     notiz = input("Kurze Notiz (z.B. Kundennummer) [optional]: ").strip()
@@ -193,7 +194,7 @@ def vertragsdaten_aktualisieren(ziel):
         except ValueError:
             print(terminal.MSG_POSITIVE_ZAHL)
 
-    # Notiz
+    # Notiz (Vituschan Jeyatharan)
     eingabe = input(f"Notiz [{ziel[config.KEY_NOTIZ]}]: ").strip()
     if eingabe:
         ziel[config.KEY_NOTIZ] = eingabe
