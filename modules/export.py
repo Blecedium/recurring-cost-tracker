@@ -6,7 +6,6 @@ from modules import terminal
 # (Thilaxan Balachandran)
 def vertrag_als_text_formatieren(vertrag):
     """Formatiert einen einzelnen Vertrag als lesbaren Textblock."""
-    # .get() verhindert einen KeyError, falls optionale Felder im Dictionary fehlen.
     ablauf = (
             vertrag[config.KEY_ABLAUFDATUM]
             if vertrag.get(config.KEY_ABLAUFDATUM) else "-"
@@ -46,7 +45,8 @@ def daten_als_txt_exportieren(vertraege):
 
 
     with open(config.EXPORT_PFAD, "w", encoding="utf-8") as datei:
-    # am Ende automatisch. 'datei.write()' schreibt den Text direkt in die Datei.
+    # Am Ende automatisch. 'datei.write()' 
+    # schreibt den Text direkt in die Datei.
         datei.write("=" * 60 + "\n")
         datei.write("          RECURRING COST TRACKER - VERTRAGSEXPORT\n")
         datei.write("=" * 60 + "\n\n")
@@ -54,5 +54,8 @@ def daten_als_txt_exportieren(vertraege):
             datei.write(vertrag_als_text_formatieren(vertrag))
 
 # Rückmeldung für den Nutzer, wo die Datei gespeichert wurde
-    print(f"Alle Verträge wurden erfolgreich nach '{config.EXPORT_PFAD}' exportiert.")
+    print(
+        f"Alle Verträge wurden erfolgreich nach "
+        f"'{config.EXPORT_PFAD}' exportiert."
+        )
     terminal.warte_2s()
