@@ -38,9 +38,7 @@ def daten_als_txt_exportieren(vertraege):
     terminal.zeige_titel("Verträge als Textdatei exportieren")
 
     # Export abbrechen, um keine leere Textdatei zu erzeugen
-    if not vertraege:
-        print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.warte_2s()
+    if terminal.leere_vertraege(vertraege):
         return
 
 
