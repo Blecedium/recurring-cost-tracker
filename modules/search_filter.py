@@ -16,7 +16,7 @@ def kategorie_filtern(vertraege):
     if terminal.leere_vertraege(vertraege):
         return
     
-    # Leere Liste & keine Duplikate
+    # Kategorie auswählen lassen
     gewaehlte_kat = kategorie_auswaehlen(vertraege)
     if not gewaehlte_kat:
         return
@@ -27,7 +27,7 @@ def kategorie_filtern(vertraege):
         if vertrag[config.KEY_KATEGORIE] == gewaehlte_kat:
             gefundene.append(vertrag)
 
-    # Ergebnisse in einer Liste ausgegeben
+    # Ergebnisse als Tabelle ausgegeben
     terminal.bildschirm_leeren()
     terminal.zeige_titel(f"Verträge in Kategorie '{gewaehlte_kat}'")
     terminal.zeige_tabelle(gefundene)
@@ -39,7 +39,7 @@ def kategorie_filtern(vertraege):
 # (Thilaxan Balachandran)
 def kategorie_auswaehlen(vertraege):
     """Zeigt Kategorien an und lässt User eine auswählen
-    gibt die Ausgewähle Kategorie dann zurück oder None"""
+    gibt die ausgefählte Kategorie dann zurück oder None"""
     kategorien = []
     for vertrag in vertraege:
         if vertrag[config.KEY_KATEGORIE] not in kategorien:
