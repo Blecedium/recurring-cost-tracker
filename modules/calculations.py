@@ -71,8 +71,7 @@ def monatsueberblick_anzeigen(vertraege):
     - Gruppierung nach Kategorie mit Zwischensummen
     - Gesamttotal aller Fixkosten
     """
-    if len(vertraege) == 0:
-        print(terminal.MSG_KEINE_VERTRAEGE)
+    if terminal.leere_vertraege(vertraege):
         return 0.0
 
     # Alle eindeutigen Kategorien sammeln

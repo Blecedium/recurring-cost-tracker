@@ -12,9 +12,8 @@ def kategorie_filtern(vertraege):
     """US-07: Nach Kategorie filtern"""
     terminal.bildschirm_leeren()
     terminal.zeige_titel("Nach Kategorie filtern")
-    if not vertraege:
-        print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.warte_2s()
+
+    if terminal.leere_vertraege(vertraege):
         return
     
     # Leere Liste & keine Duplikate
@@ -76,9 +75,7 @@ def kurze_fristen_anzeigen(vertraege):
     terminal.bildschirm_leeren()
     terminal.zeige_titel("Verträge mit kurzer Kündigungsfrist (<= 30 Tage)")
 
-    if not vertraege:
-        print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.warte_2s()
+    if terminal.leere_vertraege(vertraege):
         return
 
     # Filtern nach Frist <= 30 Tage
@@ -103,9 +100,7 @@ def kosten_sortieren(vertraege):
     terminal.zeige_titel("VERTRÄGE NACH KOSTEN SORTIERT (TEUERSTE ZUERST)")
 
     # Prüfen, ob die Liste leer ist
-    if not vertraege:
-        print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.warte_2s()
+    if terminal.leere_vertraege(vertraege):
         return
 
     sortierte_vertraege = vertraege_sortieren_kosten(vertraege)
@@ -165,9 +160,7 @@ def untermenu_anzeigen(vertraege):
     """Steuert das Untermenu für die verschiedenen Ansichten"""
 
     # Falls keine Verträge vorhanden sind, direkt abweisen
-    if not vertraege:
-        print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.warte_2s()
+    if terminal.leere_vertraege(vertraege):
         return
 
     # Eingabe aufforderung und prüfung der Eingabe
@@ -198,10 +191,9 @@ def vertrag_suchen(vertraege):
     terminal.bildschirm_leeren()
     terminal.zeige_titel("VERTRAG NACH NAMEN SUCHEN")
 
-    if not vertraege:
-        print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.pause_enter()
+    if terminal.leere_vertraege(vertraege):
         return
+    
     suchbegriff = input(
         "Suchbegriff eingeben (z.B. Spotify): "
         ).strip().lower()

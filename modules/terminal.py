@@ -142,3 +142,13 @@ def programm_ende(vertraege):
     """Gibt eine Nachricht und speichert die Verträge in der Datei."""
     print("Programm wird beendet. Tschüss!")
     storage.daten_speichern(vertraege)
+
+
+# (Cyrill Schreyogel)
+def leere_vertraege(vertraege):
+    """Prüft, ob die Liste leer ist, also keine Verträge hat"""
+    if not vertraege:
+        print(MSG_KEINE_VERTRAEGE)
+        warte_2s()
+        return True
+    return False

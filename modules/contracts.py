@@ -45,9 +45,8 @@ def uebersicht_anzeigen(vertraege):
     """US-02 Formatierte Tabellenanzeige aller Verträge"""
     terminal.bildschirm_leeren()
     terminal.zeige_titel("Gesamtübersicht aller Verträge")
-    if not vertraege:
-        print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.warte_2s()
+
+    if terminal.leere_vertraege(vertraege):
         return
 
     # Verträge in einer Liste mit Überschriften ausgegeben
@@ -63,9 +62,7 @@ def vertrag_bearbeiten(vertraege):
     terminal.bildschirm_leeren()
     terminal.zeige_titel("Vertrag bearbeiten")
 
-    if not vertraege:
-        print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.warte_2s()
+    if terminal.leere_vertraege(vertraege):
         return
 
     # Übersicht für die Aktuellen Verträge anzeigen
@@ -91,9 +88,7 @@ def vertrag_loeschen(vertraege):
     terminal.bildschirm_leeren()
     terminal.zeige_titel("Vertrag löschen")
 
-    if not vertraege:
-        print(terminal.MSG_KEINE_VERTRAEGE)
-        terminal.warte_2s()
+    if terminal.leere_vertraege(vertraege):
         return
 
     # Übersicht aller Verträge anzeigen
